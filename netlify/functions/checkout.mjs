@@ -35,9 +35,9 @@ export default async (req) => {
         locale: "auto",
         success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${origin}/shop?bag=open`,
-        metadata: { cart },
+        metadata: { cart, source: "ladata.shop" },
         // Shown in the Stripe dashboard (Payments list) so every payment says what was bought.
-        payment_intent_data: { description: summary, metadata: { cart } },
+        payment_intent_data: { description: summary, metadata: { cart, source: "ladata.shop" } },
       },
     });
     return json({ url: session.url });

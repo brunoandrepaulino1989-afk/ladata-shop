@@ -35,6 +35,11 @@ export default async (req) => {
     (event.type === "checkout.session.completed" && obj.payment_status === "paid") ||
     event.type === "checkout.session.async_payment_succeeded";
   if (!send) return json({ received: true });
+  // Only orders made in the ladata.shop checkout get emails. The same Stripe account also takes
+  // Payment Links and bookladata.com payments: those are ignored here.
+  const meta = obj.metadata || {};
+  const fromShop = !obj.payment_link && (meta.source === "ladata.shop" || Boolean(meta.cart));
+  if (!fromShop) return json({ received: true, ignored: "not a ladata.shop checkout" });
 
   try {
     const session = await getSession(obj.id);
