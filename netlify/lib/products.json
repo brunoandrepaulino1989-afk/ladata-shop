@@ -124,6 +124,11 @@
   "price": 17900,
   "image": "img/argent-sauna-w.jpg"
  },
+ "aegis-sauna": {
+  "name": "Aegis Sauna",
+  "price": 34000,
+  "image": "img/aegis-sauna-w.jpg"
+ },
  "eco-sauna-mini-vidro": {
   "name": "Eco-Sauna Mini Vidro",
   "price": 8600,
