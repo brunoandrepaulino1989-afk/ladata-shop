@@ -1,27 +1,27 @@
 {
  "theragun-pro-plus": {
   "name": "Theragun PRO Plus",
-  "price": 799,
+  "price": 800,
   "image": "img/theragun-pro-plus.jpg"
  },
  "theragun-prime-plus": {
   "name": "Theragun Prime Plus",
-  "price": 516,
+  "price": 520,
   "image": "img/theragun-prime-plus.jpg"
  },
  "theragun-prime": {
   "name": "Theragun Prime",
-  "price": 393,
+  "price": 400,
   "image": "img/theragun-prime.jpg"
  },
  "theragun-sense": {
   "name": "Theragun Sense",
-  "price": 368,
+  "price": 370,
   "image": "img/theragun-sense.jpg"
  },
  "theragun-mini-plus": {
   "name": "Theragun Mini Plus",
-  "price": 331,
+  "price": 340,
   "image": "img/theragun-mini-plus.jpg"
  },
  "theragun-mini": {
@@ -31,22 +31,22 @@
  },
  "theragun-relief": {
   "name": "Theragun Relief",
-  "price": 184,
+  "price": 190,
   "image": "img/theragun-relief.jpg"
  },
  "waveduo": {
   "name": "WaveDuo",
-  "price": 123,
+  "price": 130,
   "image": "img/waveduo.jpg"
  },
  "jetboots-pro-plus": {
   "name": "JetBoots PRO Plus",
-  "price": 1291,
+  "price": 1300,
   "image": "img/jetboots-pro-plus.jpg"
  },
  "jetboots-prime": {
   "name": "JetBoots Prime",
-  "price": 651,
+  "price": 660,
   "image": "img/jetboots-prime.jpg"
  },
  "thermneck-and-upper-back": {
@@ -56,7 +56,7 @@
  },
  "thermback-led": {
   "name": "ThermBack LED",
-  "price": 331,
+  "price": 340,
   "image": "img/thermback-led.jpg"
  },
  "recoverytherm-cube": {
@@ -66,12 +66,12 @@
  },
  "neck-and-chest-led": {
   "name": "Neck & Chest LED",
-  "price": 491,
+  "price": 500,
   "image": "img/neck-and-chest-led.jpg"
  },
  "skinspa-pro": {
   "name": "SkinSpa PRO",
-  "price": 491,
+  "price": 500,
   "image": "img/skinspa-pro.jpg"
  },
  "theraface-mask-glo": {
@@ -81,37 +81,37 @@
  },
  "skinspa-cryocurrent": {
   "name": "SkinSpa CryoCurrent",
-  "price": 368,
+  "price": 370,
   "image": "img/skinspa-cryocurrent.jpg"
  },
  "skinspa-thermled": {
   "name": "SkinSpa ThermLED",
-  "price": 245,
+  "price": 250,
   "image": "img/skinspa-thermled.jpg"
  },
  "thermface-massage": {
   "name": "ThermFace Massage",
-  "price": 245,
+  "price": 250,
   "image": "img/thermface-massage.jpg"
  },
  "theraface-depuffing-wand": {
   "name": "TheraFace Depuffing Wand",
-  "price": 184,
+  "price": 190,
   "image": "img/theraface-depuffing-wand.jpg"
  },
  "redvion-one": {
   "name": "Redvion One",
-  "price": 74,
+  "price": 75,
   "image": "img/redvion-one.jpg"
  },
  "smartgoggles": {
   "name": "SmartGoggles",
-  "price": 208,
+  "price": 210,
   "image": "img/smartgoggles.jpg"
  },
  "eco-sauna-vidro": {
   "name": "Eco-Sauna Vidro",
-  "price": 12288,
+  "price": 12300,
   "image": "img/eco-sauna-vidro.jpg"
  },
  "komorebi-sauna": {
@@ -121,7 +121,7 @@
  },
  "eco-sauna-mini-vidro": {
   "name": "Eco-Sauna Mini Vidro",
-  "price": 8598,
+  "price": 8600,
   "image": "img/eco-sauna-mini-vidro.jpg"
  },
  "ladata-body-oil": {
@@ -131,7 +131,7 @@
  },
  "maxperformance-test": {
   "name": "MaxPerformance Test",
-  "price": 154,
+  "price": 160,
   "image": "img/maxperformance-test.jpg"
  }
 }
