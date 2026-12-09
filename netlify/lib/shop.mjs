@@ -25,7 +25,7 @@ export function quote(items) {
   if (!Array.isArray(items) || !items.length) throw new Error("Your bag is empty.");
   if (items.length > 30) throw new Error("Too many different items in one order.");
   const lines = items.map(({ slug, q }) => {
-    const p = products[slug];
+    const p = products[slug === "koshi-sauna" ? "komorebi-sauna" : slug];
     const qty = Math.floor(Number(q));
     if (!p) throw new Error("One of the items in your bag is no longer available.");
     if (p.out) throw new Error(`${p.name} is sold out. Remove it from your bag to continue.`);
