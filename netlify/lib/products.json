@@ -119,6 +119,11 @@
   "price": 19500,
   "image": "img/komorebi-sauna-w.jpg"
  },
+ "argent-sauna": {
+  "name": "Argent Sauna",
+  "price": null,
+  "image": "img/argent-sauna-w.jpg"
+ },
  "eco-sauna-mini-vidro": {
   "name": "Eco-Sauna Mini Vidro",
   "price": 8600,
