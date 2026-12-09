@@ -23,7 +23,7 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"TheraFace Depuffing Wand","c":"Skin & LED","s":"Depuffing on the go","p":149,"out":false,"slug":"theraface-depuffing-wand","img":null,"cover":false},
 {"n":"Redvion One","c":"Sleep","s":"Blue-light blocking glasses","p":59.99,"out":false,"slug":"redvion-one","img":null,"cover":false},
 {"n":"SmartGoggles","c":"Sleep","s":"Eye mask with heat and vibration · 2nd gen","p":169,"out":false,"slug":"smartgoggles","img":null,"cover":false},
-{"n":"Koshi Sauna","c":"Saunas","s":"Slatted wooden sauna for up to 5 people","p":16056.91,"out":false,"slug":"koshi-sauna","img":"koshi-sauna-w.jpg","cover":true},
+{"n":"Koshi Sauna","c":"Saunas","s":"Slatted wooden sauna for up to 5 people","p":15853.66,"out":false,"slug":"koshi-sauna","img":"koshi-sauna-w.jpg","cover":true},
 {"n":"Eco-Sauna Vidro","c":"Saunas","s":"Glass steam sauna for up to 6 people","p":9990,"out":false,"slug":"eco-sauna-vidro","img":"eco-sauna-vidro-r.jpg","cover":true},
 {"n":"Eco-Sauna Mini Vidro","c":"Saunas","s":"Compact glass steam sauna for up to 3 people","p":6990,"out":false,"slug":"eco-sauna-mini-vidro","img":"eco-sauna-mini-vidro-r.jpg","cover":true},
 {"n":"MaxPerformance Test","c":"BioMarkers Test","s":"At-home blood test · 10 biomarkers","p":125,"out":false,"slug":"maxperformance-test","img":null,"cover":true},
