@@ -3,8 +3,8 @@
 import products from "./products.json" with { type: "json" };
 
 export const SITE = (process.env.SITE_URL || process.env.URL || "https://ladata.shop").replace(/\/$/, "");
-export const SHIP_CENTS = 990; // flat FedEx shipping, excl. VAT
-export const VAT_RATE = 0.23; // added on (products + shipping)
+export const SHIP_CENTS = 1218; // flat FedEx shipping, VAT included (9.90 + 23%)
+export const VAT_RATE = 0.23; // already included in every price; shown as "includes VAT"
 
 // EU-27 by default. Override with SHIP_COUNTRIES="PT,ES,FR,..." in Netlify.
 const EU = "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE";
@@ -15,10 +15,13 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const orderNo = (sessionId) => "LD-" + String(sessionId).slice(-8).toUpperCase();
 export const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-// Unit price in cents, straight from products.json (no discounts).
+// Unit price in cents, VAT included, straight from products.json.
 export function unitCents(price) {
   return Math.round(price * 100);
 }
+
+// VAT contained in a VAT-inclusive amount (cents).
+export const vatIn = (cents) => cents - Math.round(cents / (1 + VAT_RATE));
 
 // Turns [{slug, q}] into priced lines. Throws a readable error for unknown or unpriced items.
 export function quote(items) {
@@ -34,8 +37,8 @@ export function quote(items) {
     return { slug, name: p.name, image: `${SITE}/${p.image}`, unit: unitCents(p.price), qty };
   });
   const sub = lines.reduce((a, l) => a + l.unit * l.qty, 0);
-  const vat = Math.round((sub + SHIP_CENTS) * VAT_RATE);
-  return { lines, sub, ship: SHIP_CENTS, vat, total: sub + SHIP_CENTS + vat };
+  const total = sub + SHIP_CENTS;
+  return { lines, sub, ship: SHIP_CENTS, vat: vatIn(total), total };
 }
 
 // Minimal Stripe REST client (form-encoded), so the functions need no npm packages.
@@ -79,8 +82,7 @@ export function details(s) {
   const lines = (s.line_items?.data || []).map((l) => ({ name: l.description, qty: l.quantity, amount: l.amount_total }));
   const items = lines.filter((l) => !/^(Shipping|VAT)/.test(l.name)).map((l) => {
     const p = BY_NAME[l.name];
-    const full = p?.price != null ? Math.round(p.price * 100) * l.qty : null;
-    return { ...l, image: p?.image ? `${SITE}/${p.image}` : "", full: full && full > l.amount ? full : null };
+    return { ...l, image: p?.image ? `${SITE}/${p.image}` : "", full: null };
   });
   const amt = (re) => lines.filter((l) => re.test(l.name)).reduce((x, l) => x + l.amount, 0);
   return {
@@ -97,7 +99,8 @@ export function details(s) {
     sub: items.reduce((x, l) => x + l.amount, 0),
     saved: items.reduce((x, l) => x + (l.full ? l.full - l.amount : 0), 0),
     ship: amt(/^Shipping/),
-    vat: amt(/^VAT/),
+    vatAdded: amt(/^VAT/) > 0, // older orders had VAT as its own line
+    vat: amt(/^VAT/) || vatIn(s.amount_total || 0),
     date: new Date((s.created || Date.now() / 1000) * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Lisbon" }),
     total: s.amount_total,
     paid: s.payment_status === "paid",
@@ -135,7 +138,7 @@ export function customerEmail(d) {
 <tr><td style="padding:22px 36px 0"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${MUTED};margin-bottom:4px">Your order</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${d.items.map(item).join("")}</table></td></tr>
 <tr><td style="padding:6px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};padding-top:10px">
-${sum("Subtotal", eur(d.sub))}${sum("Shipping · FedEx", eur(d.ship))}${sum("VAT (23%)", eur(d.vat))}${sum("Total paid", eur(d.total), true)}
+${sum("Subtotal", eur(d.sub))}${sum("Shipping · FedEx", eur(d.ship))}${d.vatAdded ? sum("VAT (23%)", eur(d.vat)) : ""}${sum("Total paid", eur(d.total), true)}${d.vatAdded ? "" : sum("Includes VAT (23%)", eur(d.vat))}
 </table></td></tr>
 <tr><td style="padding:26px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td valign="top" width="50%" style="background:${CREAM};border-radius:12px;padding:18px 18px;font-size:14px;line-height:1.6"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${MUTED};margin-bottom:6px">Delivery to</div>${d.name ? `<b>${esc(d.name)}</b><br>` : ""}${d.addrLines.map(esc).join("<br>")}</td>

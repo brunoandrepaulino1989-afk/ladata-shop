@@ -46,7 +46,7 @@ tr.t td{border-top:1px solid var(--ink);font-weight:700;font-size:16px}
   try{
     const r=await fetch('/api/order?session_id='+encodeURIComponent(id||''));const d=await r.json();
     if(!r.ok)throw new Error(d.error||'We could not find this order.');
-    try{localStorage.removeItem('ladata-cart')}catch(e){}
+    try{localStorage.removeItem('ladata-cart-v2');localStorage.removeItem('ladata-cart')}catch(e){}
     const rows=d.lines.map(l=>`<tr><td>${esc(l.name)}${/^(Shipping|VAT)/.test(l.name)?'':' × '+l.qty}</td><td class="r">${eur(l.amount)}</td></tr>`).join('');
     m.innerHTML=`<div class="ok">✓</div><h1>Thank you, ${esc(d.first)}.</h1>
       <p>Your order <b>${esc(d.no)}</b> is ${d.paid?'confirmed':'received'}. We sent a confirmation email to <b>${esc(d.email)}</b>.</p>

@@ -1,5 +1,5 @@
 // POST /api/checkout  {items:[{slug,q}]}  ->  {url} of a Stripe Checkout page.
-// Prices, shipping and VAT are calculated here from products.json, never trusted from the browser.
+// Prices and shipping (VAT included) are calculated here from products.json, never trusted from the browser.
 // Payment methods (cards, MB WAY, Apple Pay, Google Pay, Klarna, PayPal) are the ones switched on in the Stripe dashboard.
 import { SITE, COUNTRIES, quote, stripe, json } from "../lib/shop.mjs";
 
@@ -18,7 +18,6 @@ export default async (req) => {
     price_data: { currency: "eur", unit_amount: l.unit, product_data: { name: l.name, images: [l.image], metadata: { slug: l.slug } } },
   }));
   line_items.push({ quantity: 1, price_data: { currency: "eur", unit_amount: q.ship, product_data: { name: "Shipping · FedEx" } } });
-  line_items.push({ quantity: 1, price_data: { currency: "eur", unit_amount: q.vat, product_data: { name: "VAT (23%)" } } });
   const cart = q.lines.map((l) => `${l.slug}:${l.qty}`).join(",").slice(0, 490);
   const summary = ("Ladata shop: " + q.lines.map((l) => `${l.qty}x ${l.name}`).join(", ")).slice(0, 900);
   try {

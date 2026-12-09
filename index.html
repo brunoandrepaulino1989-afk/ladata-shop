@@ -224,7 +224,7 @@ footer .bot a{color:inherit}footer .bot{grid-column:1/-1;display:flex;justify-co
         <dl class="specs">
           <div><dt>People</dt><dd>Up to 6</dd></div>
           <div><dt>Size</dt><dd>172 × 172 cm</dd></div>
-          <div><dt>Price · excl. VAT</dt><dd data-price="9990">€9,990</dd></div>
+          <div><dt>Price · VAT included</dt><dd>€12,288</dd></div>
         </dl>
         <div class="ctas"><a class="btn dark" href="/product#eco-sauna-vidro">Shop Eco-Sauna Vidro</a><a class="btn line" href="/product#eco-sauna-mini-vidro">See the Mini</a></div>
       </div>
@@ -270,17 +270,17 @@ footer .bot a{color:inherit}footer .bot{grid-column:1/-1;display:flex;justify-co
 const $=id=>document.getElementById(id);
 const eur=n=>'€'+n.toLocaleString('en-IE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const R=[
- {n:'Theragun Prime Plus',s:'Heated massage gun',p:419,i:'theragun-prime-plus',b:'Best seller'},
- {n:'JetBoots Prime',s:'Wireless compression boots',p:529,i:'jetboots-prime'},
- {n:'WaveDuo',s:'Vibrating roller for the neck, back and spine',p:100,i:'waveduo',b:'New'},
- {n:'Theragun Sense',s:'Guided-routine massage · 2nd gen',p:299,i:'theragun-sense',b:'New'},
- {n:'TheraFace Depuffing Wand',s:'Depuffing on the go',p:149,i:'theraface-depuffing-wand'},
- {n:'Theragun Mini Plus',s:'Compact heated massage gun',p:269,i:'theragun-mini-plus'},
- {n:'Redvion One',s:'Blue-light blocking glasses',p:59.99,i:'redvion-one'},
- {n:'Theragun Mini',s:'Compact massage gun · 3rd gen',p:219,i:'theragun-mini'},
+ {n:'Theragun Prime Plus',s:'Heated massage gun',p:516,i:'theragun-prime-plus',b:'Best seller'},
+ {n:'JetBoots Prime',s:'Wireless compression boots',p:651,i:'jetboots-prime'},
+ {n:'WaveDuo',s:'Vibrating roller for the neck, back and spine',p:123,i:'waveduo',b:'New'},
+ {n:'Theragun Sense',s:'Guided-routine massage · 2nd gen',p:368,i:'theragun-sense',b:'New'},
+ {n:'TheraFace Depuffing Wand',s:'Depuffing on the go',p:184,i:'theraface-depuffing-wand'},
+ {n:'Theragun Mini Plus',s:'Compact heated massage gun',p:331,i:'theragun-mini-plus'},
+ {n:'Redvion One',s:'Blue-light blocking glasses',p:74,i:'redvion-one'},
+ {n:'Theragun Mini',s:'Compact massage gun · 3rd gen',p:270,i:'theragun-mini'},
 ].filter((x,_,a,rit=[...document.querySelectorAll('.cats a.cat')].map(c=>c.getAttribute('href').split('#')[1]))=>!rit.includes(x.i)&&!/sauna/.test(x.i));
 const QADD='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Add to bag';
-$('rail').innerHTML=R.map(p=>`<a class="card" href="/product#${p.i}"><div class="t">${p.b?`<span class="badge">${p.b}</span>`:''}<img class="${p.cover?'cover':''}" src="/img/${p.i}.jpg" alt="${p.n}" loading="lazy"></div><div><div class="nm">${p.n}</div><div class="sub">${p.s}</div><div class="pr">${p.was?`<span class="now">${eur(p.p)}</span><s>${eur(p.was)}</s>`:eur(p.p)}<span class="vat">VAT not included</span></div><button class="qadd" type="button" data-add="${R.indexOf(p)}" aria-label="Add ${p.n} to bag">${QADD}</button></div></a>`).join('');
+$('rail').innerHTML=R.map(p=>`<a class="card" href="/product#${p.i}"><div class="t">${p.b?`<span class="badge">${p.b}</span>`:''}<img class="${p.cover?'cover':''}" src="/img/${p.i}.jpg" alt="${p.n}" loading="lazy"></div><div><div class="nm">${p.n}</div><div class="sub">${p.s}</div><div class="pr">${p.was?`<span class="now">${eur(p.p)}</span><s>${eur(p.was)}</s>`:eur(p.p)}<span class="vat">VAT included</span></div><button class="qadd" type="button" data-add="${R.indexOf(p)}" aria-label="Add ${p.n} to bag">${QADD}</button></div></a>`).join('');
 const step=()=>$('rail').querySelector('.card').offsetWidth+12;
 $('prev').onclick=()=>$('rail').scrollBy({left:-step(),behavior:'smooth'});
 $('next').onclick=()=>$('rail').scrollBy({left:step(),behavior:'smooth'});

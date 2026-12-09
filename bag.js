@@ -1,7 +1,7 @@
 /* Ladata.shop bag. Shared by the homepage, shop and product pages. Checkout is handled by Stripe via /api/checkout.
    The bag is kept in localStorage, so it follows the customer across pages. */
 (function(){
-const KEY='ladata-cart',SHIP=9.9; // flat shipping fee on every order
+const KEY='ladata-cart-v2',SHIP=12.18; // flat shipping fee on every order, VAT included (v2: prices now include VAT)
 const eur=n=>'€'+(+n).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let items=[];
@@ -81,11 +81,10 @@ function paint(){
   drawer.querySelector('.lb-list').innerHTML=items.length?items.map((x,i)=>`<div class="lb-it">${img(x)}<div><div class="lb-nm">${esc(x.n)}</div><div class="lb-s">${esc(x.s||'')}</div><div><span class="lb-q"><button data-d="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-u="${i}" aria-label="One more">+</button></span><button class="lb-rm" data-r="${i}">Remove</button></div></div><div class="lb-pr">${price(x)}</div></div>`).join(''):'<div class="lb-empty"><b>Your bag is empty</b>Find something for your recovery routine.</div>';
   const s=sub(),sv=was(),tbc=items.some(x=>x.p==null);
   drawer.querySelector('.lb-f').innerHTML=items.length?`
-    <div class="lb-row"><span>Subtotal (excl. VAT)</span><span>${eur(s)}</span></div>
-    <div class="lb-row"><span>Shipping (excl. VAT)</span><span>${eur(SHIP)}</span></div>
-    <div class="lb-row"><span>VAT (23%)</span><span>${eur(vat())}</span></div>
+    <div class="lb-row"><span>Subtotal</span><span>${eur(s)}</span></div>
+    <div class="lb-row"><span>Shipping · FedEx</span><span>${eur(SHIP)}</span></div>
     <div class="lb-row tot"><span>Total</span><span>${eur(grand())}</span></div>
-    <div class="lb-note">Prices and shipping exclude VAT. 23% VAT is added on the total.${tbc?' Items with a price to be confirmed can’t be paid online yet: remove them to check out and we will email you a quote.':''}${hasSauna()?' Sauna delivery and installation are arranged with you after the order.':''}</div>
+    <div class="lb-note">All prices include 23% VAT (${eur(vat())} in this order).${tbc?' Items with a price to be confirmed can’t be paid online yet: remove them to check out and we will email you a quote.':''}${hasSauna()?' Sauna delivery and installation are arranged with you after the order.':''}</div>
     <p class="lb-err" role="alert" hidden></p>
     <button class="lb-btn" data-go="checkout">Checkout · ${eur(grand())}</button>
     <button class="lb-btn line" data-go="close">Continue shopping</button>
@@ -121,7 +120,7 @@ function add(x,btn){
 }
 /* ---------- checkout: Stripe ---------- */
 // Shown figures mirror the server; the server (/api/checkout) recalculates everything from its own price list.
-const VAT=0.23,vat=()=>Math.round((sub()+SHIP)*VAT*100)/100,grand=()=>sub()+SHIP+vat();
+const VAT=0.23,grand=()=>Math.round((sub()+SHIP)*100)/100,vat=()=>Math.round((grand()-grand()/(1+VAT))*100)/100;
 let busy=false;
 async function checkout(btn){
   if(busy||!items.length)return;busy=true;
