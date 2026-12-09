@@ -4,8 +4,7 @@ import products from "./products.json" with { type: "json" };
 
 export const SITE = (process.env.SITE_URL || process.env.URL || "https://ladata.shop").replace(/\/$/, "");
 export const SHIP_CENTS = 990; // flat FedEx shipping, excl. VAT
-export const VAT_RATE = 0.23; // added on (discounted products + shipping)
-const BF_END = Date.parse("2026-12-01T23:59:59Z"); // Black Friday: 15% off until this moment
+export const VAT_RATE = 0.23; // added on (products + shipping)
 
 // EU-27 by default. Override with SHIP_COUNTRIES="PT,ES,FR,..." in Netlify.
 const EU = "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE";
@@ -16,10 +15,9 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const orderNo = (sessionId) => "LD-" + String(sessionId).slice(-8).toUpperCase();
 export const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-// Same rule as the website: 15% off, rounded to the cent, while Black Friday runs.
-export function unitCents(price, now = Date.now()) {
-  const p = now < BF_END ? Math.round(price * 85) / 100 : price;
-  return Math.round(p * 100);
+// Unit price in cents, straight from products.json (no discounts).
+export function unitCents(price) {
+  return Math.round(price * 100);
 }
 
 // Turns [{slug, q}] into priced lines. Throws a readable error for unknown or unpriced items.
@@ -138,7 +136,7 @@ export function customerEmail(d) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${d.items.map(item).join("")}</table></td></tr>
 <tr><td style="padding:6px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};padding-top:10px">
 ${sum("Subtotal", eur(d.sub))}${sum("Shipping · FedEx", eur(d.ship))}${sum("VAT (23%)", eur(d.vat))}${sum("Total paid", eur(d.total), true)}
-</table>${d.saved > 0 ? `<div style="margin-top:14px;background:#eef6ee;color:#245c36;border-radius:10px;padding:11px 14px;font-size:14px">You saved <b>${eur(d.saved)}</b> with our Black Friday offer.</div>` : ""}</td></tr>
+</table></td></tr>
 <tr><td style="padding:26px 36px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td valign="top" width="50%" style="background:${CREAM};border-radius:12px;padding:18px 18px;font-size:14px;line-height:1.6"><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${MUTED};margin-bottom:6px">Delivery to</div>${d.name ? `<b>${esc(d.name)}</b><br>` : ""}${d.addrLines.map(esc).join("<br>")}</td>
 <td width="12" style="width:12px;min-width:12px;font-size:0;line-height:0">&nbsp;</td>

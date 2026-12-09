@@ -141,18 +141,6 @@ nav a{white-space:nowrap}
 .btn{display:inline-block;align-self:flex-start;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;border:1px solid var(--ink);background:var(--ink);color:#fff}
 @media (max-width:900px){.band{grid-template-columns:1fr}.band .img{min-height:0;aspect-ratio:4/3}.band .txt{padding:28px 20px}}
 .band .img img.zoom{transform:scale(1.7);transform-origin:52% 40%}
-.bfb{margin-top:72px;background:var(--red);color:#fff;display:flex;align-items:center;gap:14px 28px;padding:18px 28px;flex-wrap:wrap}
-.bfb .tag{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-right:28px;border-right:1px solid rgba(255,255,255,.35);white-space:nowrap}
-.bfb .mid{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;flex:1;min-width:0}
-.bfb h2{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:0}
-.bfb p{margin:0;font-size:13px;opacity:.75}
-.bfb .r{display:flex;align-items:center;gap:28px}
-.bfb .cd{display:flex;align-items:baseline;gap:4px;font-size:15px;font-variant-numeric:tabular-nums}
-.bfb .cd small{font-size:11px;opacity:.7;margin-left:1px}.bfb .cd i{font-style:normal;opacity:.45;margin:0 4px}
-.bfb a{color:#fff;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px;white-space:nowrap}
-.bfb a:hover{border-color:#fff}
-.bfb{position:relative;cursor:pointer}.bfb a::after{content:"";position:absolute;inset:0}
-@media (max-width:900px){.bfb{padding:16px 18px;gap:10px 20px}.bfb .tag{border:0;padding:0;width:100%}.bfb .r{width:100%;justify-content:space-between}}
 
 /* rail */
 .more{padding-block:72px}
@@ -242,17 +230,14 @@ const P=[
  {n:'SkinSpa ThermLED',out:1,c:'skin',s:'Facial LED with heated massage',p:199,d:'A handheld four-wavelength LED facial tool for lines, uneven tone, redness and blemishes, with heated massage to help serums absorb.'},
  {n:'ThermFace Massage',out:1,c:'skin',s:'Heated percussive facial massage',p:199,d:'A portable, heated percussive facial massager that eases jaw tension and relaxes the face and neck.'},
  {n:'TheraFace Depuffing Wand',c:'skin',s:'Depuffing on the go',p:149,opts:'Available in <b>White</b> and <b>Indigo</b>',d:'A portable wand for reducing puffiness, at home or on the go.'},
- {n:'Redvion One',c:'sleep',s:'Blue-light blocking glasses',p:59.99,was:79.99,neu:1,d:'Glasses for people who want to sleep and recover better. They block 98% of screen blue light, help the body produce melatonin and reduce eye strain. Lightweight TR90 frames.'},
- {n:'SmartGoggles',c:'sleep',s:'Eye mask with heat and vibration · 2nd gen',p:169,was:209,d:'The redesigned SmartGoggles have a 100% blackout design and more comfort, with heat and vibration to help you switch off.'},
+ {n:'Redvion One',c:'sleep',s:'Blue-light blocking glasses',p:59.99,neu:1,d:'Glasses for people who want to sleep and recover better. They block 98% of screen blue light, help the body produce melatonin and reduce eye strain. Lightweight TR90 frames.'},
+ {n:'SmartGoggles',c:'sleep',s:'Eye mask with heat and vibration · 2nd gen',p:169,d:'The redesigned SmartGoggles have a 100% blackout design and more comfort, with heat and vibration to help you switch off.'},
  {n:'Eco-Sauna Vidro',c:'sauna',s:'Glass steam sauna for up to 6 people',p:9990,cover:1,neu:1,note:'Installation not included',main:'eco-sauna-vidro-r.jpg',g:[['eco-sauna-vidro-4.jpg','Eco-Sauna Vidro on a wooden deck by a golf course'],['eco-sauna-vidro-5.jpg','Eco-Sauna Vidro lit at night under frangipani trees'],['eco-sauna-vidro-6.jpg','Eco-Sauna Vidro in a garden overlooking the city']],d:'A tempered-glass steam sauna with a 360° view, designed to blend into a garden, a terrace or an open space. It comes with an internal shower and interior lighting, and installation takes about three hours.',f:[['Size','172 × 172 × 180 cm (W × D × H)'],['Weight','380 kg'],['Capacity','Up to 6 people'],['Heater','Electric steam generator, 3,500 W, 220 V'],['Glass','8 mm tempered, smoked, green or clear'],['Wood','Treated Lyptus, Paraju or similar']]},
  {n:'Eco-Sauna Mini Vidro',c:'sauna',s:'Compact glass steam sauna for up to 3 people',p:6990,cover:1,neu:1,note:'Installation not included',main:'eco-sauna-mini-vidro-r.jpg',g:[['eco-sauna-mini-vidro-4.jpg','Eco-Sauna Mini Vidro lit up on a garden deck at dusk'],['eco-sauna-mini-vidro-5.jpg','Eco-Sauna Mini Vidro in green glass on a deck among palms'],['eco-sauna-mini-vidro-6.jpg','Eco-Sauna Mini Vidro in frosted glass inside a bathroom'],['eco-sauna-mini-vidro-7.jpg','Eco-Sauna Mini Vidro on a garden lawn']],d:'The compact version of the Eco-Sauna, made for balconies, terraces, small gardens and indoor spaces. Tempered glass, an internal shower and interior lighting, for up to 3 people. Installed in about 3 hours.',f:[['Height','180 cm'],['Width','172 cm'],['Depth','100 cm'],['Weight','290 kg'],['Installation time','3 hours'],['Capacity','Up to 3 people'],['Warranty','3 years'],['Current','20 A'],['Voltage','220 V'],['Power','3,500 W']]},
  {n:'MaxPerformance Test',c:'bio',s:'At-home blood test · 10 biomarkers',p:125,neu:1,cover:1,g:[['maxperformance-test-kit.jpg','Everything inside the MaxPerformance Test kit']],d:'An in-depth blood test for athletes and active people who want to optimise performance and recovery. It measures ten key biomarkers that show how your hormones, metabolism and heart health respond to training, so you can adjust training and diet with real data. A small finger-prick sample, collected at home and analysed by a certified laboratory.',f:[['Biomarkers','Cortisol, Free Testosterone, Total Testosterone, Cholesterol, LDL-C, HDL-C, Triglycerides, Vitamin D, Creatinine, AST'],['Sample','Finger-prick blood, collected at home (about two small tubes)'],['Before the test','Fast beforehand. Collect before 11:30 am, Monday to Thursday, and post the sample the same day'],['In the kit','Everything you need to collect and return the sample, prepaid return to the lab, instructions and videos'],['Results','Digital report by email within 5 working days of the lab receiving your sample'],['Laboratory','Lab in the Box']]},
  {n:'Ladata Body Oil',c:'care',s:'Muscles & Mind Recovery',p:20,main:'ladata-body-oil-w.jpg',neu:1,d:'Our own body oil, made for the end of a recovery session. Massage it into warm muscles after the sauna or a massage gun session.',f:[['Made by','Ladata'],['Values','Zero-waste, vegan, cruelty-free']]},
 ];
-// Black Friday: 15% off every price until the sale ends, then prices revert automatically.
-const BF_END=new Date('2026-12-01T23:59:59+00:00'),BF_ON=Date.now()<BF_END;
-const bfPrice=x=>{if(BF_ON&&x.p!=null){x.was=x.p;x.p=Math.round(x.p*85)/100}};
-P.forEach(x=>{bfPrice(x);x.slug=x.n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')});
+P.forEach(x=>{x.slug=x.n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')});
 const LIFE={mass:[['l-massage-arm.jpg','Massage gun on the arm'],['l-massage-knee.jpg','Massage gun on the leg']],comp:[['l-compression.jpg','Compression boots in the Recovery Room'],['l-jetboots-chair.jpg','JetBoots on a lounger']],care:[['l-oil-bowl.jpg','Ladata Body Oil with palo santo'],['l-oil-shelf.jpg','Ladata Body Oil bottles']]};
 const BAND={
  mass:['l-massage-knee.jpg','Use it like we do','Two minutes per muscle group after the sauna, slow passes, light pressure. Ask for a demo at the club before you buy.'],
@@ -273,10 +258,10 @@ function render(){
   $('pnav').innerHTML=`<a href="#${prv.slug}" aria-label="Previous product: ${prv.n}"><svg class="ico" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span>${prv.n}</span></a><select id="jump" aria-label="Jump to product">${P.map((x,j)=>`<option value="${x.slug}"${x===p?' selected':''}>${j+1}/${P.length} · ${x.n}</option>`).join('')}</select><a href="#${nxt.slug}" aria-label="Next product: ${nxt.n}"><span>${nxt.n}</span><svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>`;
   $('jump').onchange=e=>{location.hash=e.target.value};
   $('crumbs').innerHTML=`<a href="/">Home</a><span>/</span><a href="/shop">All products</a><span>/</span><a href="/shop#${CH[p.c]}">${CAT[p.c]}</a><span>/</span><span style="color:var(--ink)">${p.n}</span>`;
-  const badge=p.out?'Sold out':p.was?(BF_ON?'−15%':'Sale'):p.neu?'New':'';
+  const badge=p.out?'Sold out':p.neu?'New':'';
   const imgs=[[p.main||`${p.slug}.jpg`,p.n,p.main?true:!p.cover]].concat((p.g||[]).concat(p.nl?[]:LIFE[p.c]||[]).map(([f,a])=>[f,a,false]));
   const arr=d=>`<svg class="ico" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-  $('gallery').innerHTML=`${badge?`<span class="badge"${badge==='Sale'||badge==='−15%'?' style="color:var(--sale)"':''}>${badge}</span>`:''}<div class="gal" id="gal" tabindex="0" aria-label="${p.n} images">${imgs.map(([f,a,contain],i)=>{const w=p.c==='sauna'&&!contain;return `<figure>${w?`<img class="bk" src="/img/${f}" alt="" aria-hidden="true"${i?' loading="lazy"':''}>`:''}<img class="${contain?'contain':w?'whole':''}" src="/img/${f}" alt="${a}"${i?' loading="lazy"':''}></figure>`}).join('')}</div>${imgs.length>1?`<button class="arrow prev" aria-label="Previous image">${arr('m15 5-7 7 7 7')}</button><button class="arrow next" aria-label="Next image">${arr('m9 5 7 7-7 7')}</button>`:''}<div class="thumbs">${imgs.length>1?imgs.map(([f,a,contain],i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img class="${contain?'contain':''}" src="/img/${f}" alt=""></button>`).join(''):''}<span class="count" id="count"></span></div>`;
+  $('gallery').innerHTML=`${badge?`<span class="badge">${badge}</span>`:''}<div class="gal" id="gal" tabindex="0" aria-label="${p.n} images">${imgs.map(([f,a,contain],i)=>{const w=p.c==='sauna'&&!contain;return `<figure>${w?`<img class="bk" src="/img/${f}" alt="" aria-hidden="true"${i?' loading="lazy"':''}>`:''}<img class="${contain?'contain':w?'whole':''}" src="/img/${f}" alt="${a}"${i?' loading="lazy"':''}></figure>`}).join('')}</div>${imgs.length>1?`<button class="arrow prev" aria-label="Previous image">${arr('m15 5-7 7 7 7')}</button><button class="arrow next" aria-label="Next image">${arr('m9 5 7 7-7 7')}</button>`:''}<div class="thumbs">${imgs.length>1?imgs.map(([f,a,contain],i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img class="${contain?'contain':''}" src="/img/${f}" alt=""></button>`).join(''):''}<span class="count" id="count"></span></div>`;
   const gal=$('gal'),n=imgs.length,cur=()=>Math.round(gal.scrollLeft/gal.clientWidth);
   const go=i=>gal.scrollTo({left:Math.max(0,Math.min(n-1,i))*gal.clientWidth,behavior:'smooth'});
   const sync=()=>{const i=cur();$('count').textContent=n>1?`${i+1} / ${n}`:'';document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===i));const pv=document.querySelector('.arrow.prev'),nx=document.querySelector('.arrow.next');if(pv){pv.disabled=i===0;nx.disabled=i===n-1}};
@@ -284,7 +269,7 @@ function render(){
   document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
   const pv=document.querySelector('.arrow.prev');if(pv){pv.onclick=()=>go(cur()-1);document.querySelector('.arrow.next').onclick=()=>go(cur()+1)}
   gal.onkeydown=e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)};
-  const price=p.p==null?'<span style="color:var(--muted)">Price to be confirmed</span>':p.was?`<span class="now">${eur(p.p)}</span><s>${eur(p.was)}</s><small>VAT not included</small>`:`${eur(p.p)}<small>VAT not included</small>`;
+  const price=p.p==null?'<span style="color:var(--muted)">Price to be confirmed</span>':`${eur(p.p)}<small>VAT not included</small>`;
   const facts=[['Category',CAT[p.c]]].concat(p.f||[]);
   $('buy').innerHTML=`
     <span class="cat">${CAT[p.c]}${p.c==='care'?' · Made by Ladata':''}</span>
@@ -307,14 +292,13 @@ function render(){
       <details><summary>Shipping &amp; returns</summary><div class="in"><p>${p.c==='bio'?'The kit includes the prepaid return to the lab. ':''}${p.note?'Delivery and installation are arranged with you after the order. ':''}Orders ship from Porto within 1–2 working days. Shipping is €9.90 + VAT on every order, all over Europe with FedEx.</p><p>Changed your mind? Return unused products within 30 days.</p></div></details>
     </div>`;
   const b=BAND[p.c]||BAND.def;
-  $('band').className='bfb';
-  {const t=Math.max(0,BF_END-Date.now()),d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60;
-  $('band').innerHTML=`<span class="tag">Black Friday</span><div class="mid"><h2>15% off everything</h2><p>Now until 1 December · while stock lasts</p></div><div class="r"><div class="cd" aria-label="Time left in the sale">${d}<small>d</small><i>·</i>${String(h).padStart(2,'0')}<small>h</small><i>·</i>${String(m).padStart(2,'0')}<small>m</small></div><a href="/shop#sale">Shop the sale &rarr;</a></div>`}
+  $('band').className='band';
+  $('band').innerHTML=`<div class="img"><img src="/img/${b[0]}" alt="" loading="lazy"></div><div class="txt"><span class="eyebrow">Ladata Matosinhos</span><h2>${b[1]}</h2><p>${b[2]}</p>${p.c==='bio'?'':'<a class="btn" href="https://www.bookladata.com/appointments" target="_blank" rel="noopener">Book a session</a>'}</div>`;
   const same=P.filter(x=>x.c===p.c&&x!==p&&x.c!=='sauna'&&!x.out),other=P.filter(x=>x.c!==p.c&&x.c!=='sauna'&&!x.out);
   const pick=same.slice(0,2).concat(other.filter((_,i)=>i%5===P.indexOf(p)%5)).slice(0,4);
   while(pick.length<4){const x=other.find(o=>!pick.includes(o));if(!x)break;pick.push(x)}
   $('more').innerHTML=pick.map(x=>`<a class="card" href="#${x.slug}"><div class="t"><img class="${x.cover?'cover':''}" src="/img/${x.slug}.jpg" alt="${x.n}" loading="lazy"></div><div><div class="nm">${x.n}</div><div class="cs">${x.s}</div><div class="pr">${x.p==null?'Price to be confirmed':x.was?`<span style="color:var(--sale)">${eur(x.p)}</span> <s style="color:var(--muted)">${eur(x.was)}</s>`:eur(x.p)}${x.p==null?'':'<span class="vat">VAT not included</span>'}</div></div></a>`).join('');
-  $('mbar').innerHTML=`<div><b>${p.n}</b>${p.p==null?'Price to be confirmed':eur(p.p)+(p.was?` <s style="color:var(--muted)">${eur(p.was)}</s>`:'')+' <small style="color:var(--muted)">excl. VAT</small>'}</div><button id="mAdd"${p.out?' disabled':''}>${p.out?'Sold out':'Add to bag'}</button>`;
+  $('mbar').innerHTML=`<div><b>${p.n}</b>${p.p==null?'Price to be confirmed':eur(p.p)+' <small style="color:var(--muted)">excl. VAT</small>'}</div><button id="mAdd"${p.out?' disabled':''}>${p.out?'Sold out':'Add to bag'}</button>`;
   if(window._io)window._io.disconnect();window._io=new IntersectionObserver(([en])=>$('mbar').classList.toggle('on',!en.isIntersecting));window._io.observe($('addBtn'));
   $('mAdd').onclick=()=>$('addBtn').click();
   $('addBtn').onclick=()=>{if(!p.out)LadataBag.add(p,$('addBtn'))};

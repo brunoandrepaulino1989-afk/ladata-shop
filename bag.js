@@ -71,7 +71,7 @@ const STRIPE='<span class="stripe-by"><svg width="12" height="12" viewBox="0 0 2
 let root,drawer,scrim;
 function el(h){const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
 function img(x){return `<div class="lb-img"><img src="/img/${esc(x.slug)}.jpg" alt="" onerror="this.remove()"></div>`}
-function price(x){return x.p==null?'<span style="color:#6b6b6b;font-size:13px">Price to be<br>confirmed</span>':x.was&&x.was>x.p?`<span class="now">${eur(x.p*x.q)}</span><s>${eur(x.was*x.q)}</s>`:eur(x.p*x.q)}
+function price(x){return x.p==null?'<span style="color:#6b6b6b;font-size:13px">Price to be<br>confirmed</span>':eur(x.p*x.q)}
 function paint(){
   document.querySelectorAll('#bagN').forEach(b=>b.textContent=count());
   if(!drawer)return;
@@ -81,7 +81,6 @@ function paint(){
   drawer.querySelector('.lb-list').innerHTML=items.length?items.map((x,i)=>`<div class="lb-it">${img(x)}<div><div class="lb-nm">${esc(x.n)}</div><div class="lb-s">${esc(x.s||'')}</div><div><span class="lb-q"><button data-d="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-u="${i}" aria-label="One more">+</button></span><button class="lb-rm" data-r="${i}">Remove</button></div></div><div class="lb-pr">${price(x)}</div></div>`).join(''):'<div class="lb-empty"><b>Your bag is empty</b>Find something for your recovery routine.</div>';
   const s=sub(),sv=was(),tbc=items.some(x=>x.p==null);
   drawer.querySelector('.lb-f').innerHTML=items.length?`
-    ${sv>0?`<div class="lb-row save"><span>Black Friday savings</span><span>−${eur(sv)}</span></div>`:''}
     <div class="lb-row"><span>Subtotal (excl. VAT)</span><span>${eur(s)}</span></div>
     <div class="lb-row"><span>Shipping (excl. VAT)</span><span>${eur(SHIP)}</span></div>
     <div class="lb-row"><span>VAT (23%)</span><span>${eur(vat())}</span></div>
@@ -115,7 +114,7 @@ function open(){build();paint();scrim.hidden=drawer.hidden=false;requestAnimatio
 function close(){if(!drawer||drawer.hidden)return;scrim.classList.remove('on');drawer.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{scrim.hidden=drawer.hidden=true},300)}
 function add(x,btn){
   const f=items.find(i=>i.slug===x.slug);
-  if(f)f.q++;else items.push({slug:x.slug,n:x.n,s:x.s||'',p:x.p==null?null:+x.p,was:x.was?+x.was:null,q:1});
+  if(f)f.q++;else items.push({slug:x.slug,n:x.n,s:x.s||'',p:x.p==null?null:+x.p,q:1});
   save();
   if(btn){const o=btn.innerHTML;btn.classList.add('ok');btn.innerHTML='Added ✓';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=o},1400)}
   open();

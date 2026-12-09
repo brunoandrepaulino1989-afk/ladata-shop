@@ -56,18 +56,6 @@ nav a{white-space:nowrap}
 
 .head{padding-block:40px 20px}
 h1{font-size:clamp(32px,4.4vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0}
-.bf{margin-top:28px;background:var(--red);color:#fff;display:flex;align-items:center;gap:28px;padding:16px 24px;flex-wrap:wrap}
-.bf-tag{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-right:28px;border-right:1px solid rgba(255,255,255,.35);white-space:nowrap}
-.bf-copy{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0;flex:1}
-.bf-copy b{font-size:17px;font-weight:500;letter-spacing:-.01em}
-.bf-copy span{font-size:13px;opacity:.75}
-.bf-right{display:flex;align-items:center;gap:28px}
-.bf-cd{display:flex;align-items:baseline;gap:4px;font-size:15px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.bf-cd i{font-style:normal;opacity:.45;margin:0 2px}
-.bf-cd small{font-size:11px;opacity:.7;margin-left:1px}
-.bf a{color:#fff;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px;white-space:nowrap;transition:border-color .2s}
-.bf a:hover{border-color:#fff}
-@media (max-width:900px){.bf{gap:10px 20px;padding:16px 18px}.bf-tag{border:0;padding:0;width:100%}.bf-right{width:100%;justify-content:space-between}}
 h1 sup{font-size:.32em;font-weight:500;color:var(--muted);vertical-align:top;margin-left:6px;letter-spacing:0}
 
 .cats{display:flex;gap:10px;overflow-x:auto;padding-block:20px 4px;scrollbar-width:none}
@@ -174,11 +162,6 @@ footer .wrap{padding-block:36px;display:flex;align-items:center;justify-content:
 <main>
   <div class="wrap head">
     <h1><span id="h1t">All products</span><sup id="total"></sup></h1>
-    <section class="bf" aria-label="Black Friday" style="position:relative">
-      <div class="bf-tag">Black Friday</div>
-      <div class="bf-copy"><b>15% off everything</b><span>Now until 1 December · while stock lasts</span></div>
-      <div class="bf-right"><div class="bf-cd" id="bfcd" aria-label="Time left in the sale"></div><a class="bf-go" href="/shop#sale">Shop the sale &rarr;</a></div>
-    </section>
     <div class="cats" id="cats" role="group" aria-label="Categories"></div>
   </div>
   <div class="bar"><div class="wrap">
@@ -208,7 +191,6 @@ footer .wrap{padding-block:36px;display:flex;align-items:center;justify-content:
     </fieldset>
     <fieldset><legend>Availability</legend>
       <label><input type="checkbox" id="stock">In stock only</label>
-      <label><input type="checkbox" id="saleOnly">On sale</label>
     </fieldset>
   </div>
   <div class="df"><button class="clr" id="clr">Clear all</button><button class="go" id="apply">Show products</button></div>
@@ -257,8 +239,8 @@ const P=[
  {n:'SkinSpa ThermLED',out:1,c:'skin',s:'Facial LED with heated massage',p:199,a:'face'},
  {n:'ThermFace Massage',out:1,c:'skin',s:'Heated percussive facial massage',p:199,a:'face'},
  {n:'TheraFace Depuffing Wand',c:'skin',s:'Depuffing on the go',p:149,a:'wand',col:['#f4f4f2','#3a3f8f']},
- {n:'Redvion One',c:'sleep',s:'Blue-light blocking glasses',p:59.99,was:79.99,a:'glasses',neu:true},
- {n:'SmartGoggles',c:'sleep',s:'Eye mask with heat and vibration · 2nd gen',p:169,was:209,a:'goggles'},
+ {n:'Redvion One',c:'sleep',s:'Blue-light blocking glasses',p:59.99,a:'glasses',neu:true},
+ {n:'SmartGoggles',c:'sleep',s:'Eye mask with heat and vibration · 2nd gen',p:169,a:'goggles'},
  {n:'MaxPerformance Test',c:'bio',s:'At-home blood test · 10 biomarkers',p:125,a:'test',neu:true,cover:1},
  {n:'Ladata Body Oil',c:'care',s:'Muscles & Mind Recovery · zero-waste, vegan, cruelty-free',p:20,a:'wand',neu:true},
  {n:'Eco-Sauna Vidro',c:'sauna',s:'Glass steam sauna · up to 6 people · 172 × 172 × 180 cm',p:9990,a:'sauna',neu:true,note:'Installation not included'},
@@ -266,32 +248,27 @@ const P=[
 ];
 // Filled with img/<slug>.jpg once photos arrive, e.g. PHOTOS['theragun-pro-plus']=1
 const PHOTOS={'waveduo':1,'maxperformance-test':1,'eco-sauna-mini-vidro':1,'eco-sauna-vidro':1,'feature-recover':1,'jetboots-prime':1,'jetboots-pro-plus':1,'ladata-body-oil':1,'neck-and-chest-led':1,'recoverytherm-cube':1,'redvion-one':1,'skinspa-cryocurrent':1,'skinspa-pro':1,'skinspa-thermled':1,'smartgoggles':1,'theraface-depuffing-wand':1,'theraface-mask-glo':1,'theragun-mini':1,'theragun-mini-plus':1,'theragun-prime':1,'theragun-prime-plus':1,'theragun-pro-plus':1,'theragun-relief':1,'theragun-sense':1,'thermback-led':1,'thermface-massage':1,'thermneck-and-upper-back':1};
-// Black Friday: 15% off every price until the sale ends, then prices revert automatically.
-const BF_END=new Date('2026-12-01T23:59:59+00:00'),BF_ON=Date.now()<BF_END;
-const bfPrice=x=>{if(BF_ON&&x.p!=null){x.was=x.p;x.p=Math.round(x.p*85)/100}};
-P.forEach((x,i)=>{bfPrice(x);x.i=i;x.slug=x.n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')});
+P.forEach((x,i)=>{x.i=i;x.slug=x.n.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')});
 const CATS=[['all','All','gun'],['mass','Massage','gun'],['comp','Compression','boots'],['heat','Hot &amp; cold','back'],['skin','Skin &amp; LED','mask'],['ir','Infrared','back'],['sleep','Sleep','goggles'],['sauna','Saunas','sauna'],['care','Body care','wand'],['bio','BioMarkers Test','test']];
 const svg=(k,cls='art')=>`<svg class="${cls}" viewBox="0 0 84 90" aria-hidden="true">${ART[k]}</svg>`;
 const eur=n=>'€'+n.toLocaleString('en-IE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const $=id=>document.getElementById(id);
 let st={cat:'all',sort:'feat',price:[],stock:false,sale:false},wish=new Set();
 try{Object.assign(st,JSON.parse(localStorage.getItem('ladata-v2')||'{}'))}catch(e){}
-const HK={sale:'sale',all:'all',massage:'mass',compression:'comp','hot-and-cold':'heat','skin-and-led':'skin',infrared:'ir',sleep:'sleep',saunas:'sauna','body-care':'care','biomarkers-test':'bio'};
+const HK={all:'all',massage:'mass',compression:'comp','hot-and-cold':'heat','skin-and-led':'skin',infrared:'ir',sleep:'sleep',saunas:'sauna','body-care':'care','biomarkers-test':'bio'};
 const KH=Object.fromEntries(Object.entries(HK).map(([a,b])=>[b,a]));
 function fromHash(){const k=HK[(location.hash||'').slice(1)];if(k)st.cat=k}
 fromHash();
 
 // Infrared groups every product that uses infrared or red/near-infrared LED light, across categories.
 const IR=new Set(['theragun-pro-plus','jetboots-pro-plus','thermneck-and-upper-back','thermback-led','neck-and-chest-led','theraface-mask-glo','skinspa-thermled']);
-const RND=P.map(()=>Math.random());
-const inCat=(p,k)=>k==='sale'?(!p.out&&p.p!=null):k==='all'||p.c===k||(k==='ir'&&IR.has(p.slug));
+const inCat=(p,k)=>k==='all'||p.c===k||(k==='ir'&&IR.has(p.slug));
 function base(){return P.filter(p=>inCat(p,st.cat))}
 function list(){
-  let L=base().filter(p=>(!st.stock||!p.out)&&(!st.sale||p.was)&&(!st.price.length||st.price.some(r=>{const[a,b]=r.split('-').map(Number);return p.p!=null&&p.p>=a&&p.p<b})));
+  let L=base().filter(p=>(!st.stock||!p.out)&&(!st.price.length||st.price.some(r=>{const[a,b]=r.split('-').map(Number);return p.p!=null&&p.p>=a&&p.p<b})));
   if(st.sort==='asc')L=[...L].sort((a,b)=>(a.p??1e9)-(b.p??1e9));
   if(st.sort==='desc')L=[...L].sort((a,b)=>(b.p??-1)-(a.p??-1));
   if(st.sort==='new')L=[...L].sort((a,b)=>(b.neu|0)-(a.neu|0));
-  if(st.sort==='feat'&&st.cat==='sale')L=[...L].sort((a,b)=>RND[a.i]-RND[b.i]);
   return L;
 }
 function cats(){
@@ -299,9 +276,9 @@ function cats(){
   $('fsCat').innerHTML='<legend>Categoria</legend>'+CATS.map(([k,l])=>`<label><input type="radio" name="cat" id="c-${k}" value="${k}" ${st.cat===k?'checked':''}>${l}<span>${k==='all'?P.length:P.filter(p=>inCat(p,k)).length}</span></label>`).join('');
 }
 function card(p){
-  const badge=p.out?'<span class="badge out">Sold out</span>':p.was?`<span class="badge sale">${BF_ON?'−15%':'Sale'}</span>`:p.neu?'<span class="badge">New</span>':'';
+  const badge=p.out?'<span class="badge out">Sold out</span>':p.neu?'<span class="badge">New</span>':'';
   const sw=p.col?p.col.map(c=>`<span class="sw" style="background:${c}"></span>`).join('')+`<span>${p.col.length} colours</span>`:p.sizes?`<span>${p.sizes} sizes</span>`:'';
-  const price=p.p==null?'<span style="color:var(--muted)">Price to be confirmed</span>':p.was?`<span class="now">${eur(p.p)}</span><s>${eur(p.was)}</s>`:eur(p.p);
+  const price=p.p==null?'<span style="color:var(--muted)">Price to be confirmed</span>':eur(p.p);
   return `<a class="card" data-i="${p.i}" href="/product#${p.slug}">
     <div class="tile">${PHOTOS[p.slug]?`<img class="${p.cover?'cover':''}" src="/img/${p.slug}.jpg" alt="${p.n}" loading="lazy">`:svg(p.a)}${badge}<button class="wish" data-w="${p.i}" aria-pressed="${wish.has(p.i)}" aria-label="Save ${p.n}"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${PHOTOS[p.slug]?'':'<span class="ph">photo to come</span>'}</div>
     <div class="sws">${sw}</div>
@@ -312,14 +289,14 @@ function card(p){
 function render(){
   const L=list();
   const cl=(CATS.find(c=>c[0]===st.cat)||[])[1];
-  $('h1t').innerHTML=st.cat==='all'?'All products':st.cat==='sale'?'Black Friday · 15% off':cl;$('total').textContent=st.cat==='all'?P.length:'';
+  $('h1t').innerHTML=st.cat==='all'?'All products':cl;$('total').textContent=st.cat==='all'?P.length:'';
   document.querySelectorAll('[data-nav]').forEach(a=>{if(HK[a.dataset.nav]===st.cat)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(KH[st.cat]&&location.hash.slice(1)!==KH[st.cat])history.replaceState(null,'','#'+KH[st.cat]);
   $('count').textContent=L.length+(L.length===1?' product':' products');
   const html=L.map(card);
   if(st.cat==='all'&&L.length>8)html.splice(6,0,`<section class="feature"><div class="fimg"><img src="/img/feature-recover.jpg" alt="Woman stepping into a cold plunge tub" loading="lazy"></div><div class="ftxt"><h3>Recover better, every day.</h3><p>Ladata is the House of Human Optimisation, in Matosinhos. Contrast therapy and infrared sessions that help your body and mind recover, perform and feel better, every day.</p><a href="https://www.bookladata.com/appointments" target="_blank" rel="noopener">Discover now</a></div></section>`);
   $('grid').innerHTML=html.join('')||'<p style="color:var(--muted);padding:40px 0">No products match these filters.</p>';
-  const nf=st.price.length+(st.stock|0)+(st.sale|0)+(st.sort!=='feat'|0);
+  const nf=st.price.length+(st.stock|0)+(st.sort!=='feat'|0);
   $('fN').hidden=!nf;$('fN').textContent=nf;
   ['p1','p2','p3'].forEach((id,k)=>{const[a,b]=$(id).value.split('-').map(Number);$('pc'+(k+1)).textContent=base().filter(p=>p.p!=null&&p.p>=a&&p.p<b).length});
   try{localStorage.setItem('ladata-v2',JSON.stringify(st))}catch(e){}
@@ -327,7 +304,7 @@ function render(){
 function sync(){
   document.querySelectorAll('input[name=sort]').forEach(r=>r.checked=r.value===st.sort);
   ['p1','p2','p3'].forEach(id=>$(id).checked=st.price.includes($(id).value));
-  $('stock').checked=st.stock;$('saleOnly').checked=st.sale;
+  $('stock').checked=st.stock;
 }
 const QADD='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Add to bag';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('on'),2000)}
@@ -339,7 +316,7 @@ $('apply').onclick=()=>{
   st.sort=document.querySelector('input[name=sort]:checked').value;
   st.cat=(document.querySelector('input[name=cat]:checked')||{}).value||'all';
   st.price=['p1','p2','p3'].filter(id=>$(id).checked).map(id=>$(id).value);
-  st.stock=$('stock').checked;st.sale=$('saleOnly').checked;
+  st.stock=$('stock').checked;
   drawer(false);cats();render();
 };
 window.addEventListener('hashchange',()=>{fromHash();cats();render();window.scrollTo({top:0,behavior:'smooth'})});
@@ -353,11 +330,6 @@ $('grid').addEventListener('click',e=>{
 
 });
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
-function bf(){const t=BF_END-Date.now(),e=$('bfcd');if(!e)return;
-  if(t<=0){e.innerHTML='<span>Ended</span>';return}
-  const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60;
-  e.innerHTML=[[d,'d'],[h,'h'],[m,'m']].map(([v,l])=>`<span>${String(v).padStart(2,'0')}<small>${l}</small></span>`).join('<i>·</i>')}
-bf();setInterval(bf,30000);
 cats();render();
 window.addEventListener('hashchange',()=>{fromHash();cats();render();window.scrollTo({top:0,behavior:'smooth'})});
 </script>

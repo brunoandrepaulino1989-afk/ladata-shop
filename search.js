@@ -27,10 +27,9 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"Eco-Sauna Mini Vidro","c":"Saunas","s":"Compact glass steam sauna for up to 3 people","p":6990,"out":false,"slug":"eco-sauna-mini-vidro","img":"eco-sauna-mini-vidro-r.jpg","cover":true},
 {"n":"MaxPerformance Test","c":"BioMarkers Test","s":"At-home blood test · 10 biomarkers","p":125,"out":false,"slug":"maxperformance-test","img":null,"cover":true},
 {"n":"Ladata Body Oil","c":"Body care","s":"Muscles & Mind Recovery","p":20,"out":false,"slug":"ladata-body-oil","img":"ladata-body-oil-w.jpg","cover":false}];
-const BF_END=new Date('2026-12-01T23:59:59+00:00'),BF_ON=Date.now()<BF_END;
 const eur=n=>'€'+n.toLocaleString('en-IE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ');
-P.forEach(x=>{x.k=norm(x.n+' '+x.c+' '+x.s);if(BF_ON&&x.p!=null){x.was=x.p;x.p=Math.round(x.p*85)/100}});
+P.forEach(x=>{x.k=norm(x.n+' '+x.c+' '+x.s);});
 const css=`
 .srch{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column}
 .srch[hidden]{display:none}

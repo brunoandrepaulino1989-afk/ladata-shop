@@ -70,16 +70,6 @@ nav a{white-space:nowrap}
 @media (max-width:760px){.hero{height:auto;min-height:0}.hero figure{aspect-ratio:4/5}.hero-txt .wrap{padding-block:0 24px}}
 
 /* campaign strip */
-.bf{background:var(--red);color:#fff}
-.bf .wrap{display:flex;align-items:center;gap:28px;padding-block:14px;flex-wrap:wrap}
-.bf-tag{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-right:28px;border-right:1px solid rgba(255,255,255,.35);white-space:nowrap}
-.bf-copy{flex:1;min-width:0;font-size:16px;font-weight:500}
-.bf-copy span{font-size:13px;opacity:.75;font-weight:400;margin-left:12px}
-.bf-cd{font-size:15px;font-variant-numeric:tabular-nums}
-.bf-cd i{font-style:normal;opacity:.45;margin:0 5px}
-.bf-cd small{font-size:11px;opacity:.7;margin-left:1px}
-.bf a{font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px;white-space:nowrap}
-@media (max-width:900px){.bf .wrap{gap:8px 20px}.bf-tag{border:0;padding:0;width:100%}.bf-copy span{display:block;margin:2px 0 0}}
 
 section.block{padding-block:72px 0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
@@ -207,13 +197,6 @@ footer .bot a{color:inherit}footer .bot{grid-column:1/-1;display:flex;justify-co
     </div></div>
   </section>
 
-  <section class="bf" aria-label="Black Friday" style="position:relative"><div class="wrap">
-    <div class="bf-tag">Black Friday</div>
-    <div class="bf-copy">15% off everything<span>Now until 1 December · while stock lasts</span></div>
-    <div class="bf-cd" id="bfcd" aria-label="Time left in the sale"></div>
-    <a class="bf-go" href="/shop#sale">Shop the sale &rarr;</a>
-  </div></section>
-
   <section class="block"><div class="wrap">
     <div class="sh"><h2>Shop by ritual</h2><a href="/shop#all">All products</a></div>
     <div class="cats">
@@ -286,9 +269,6 @@ footer .bot a{color:inherit}footer .bot{grid-column:1/-1;display:flex;justify-co
 <script>
 const $=id=>document.getElementById(id);
 const eur=n=>'€'+n.toLocaleString('en-IE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-// Black Friday: 15% off every price until the sale ends, then prices revert automatically.
-const BF_END=new Date('2026-12-01T23:59:59+00:00'),BF_ON=Date.now()<BF_END;
-const bfPrice=x=>{if(BF_ON&&x.p!=null){x.was=x.p;x.p=Math.round(x.p*85)/100}};
 const R=[
  {n:'Theragun Prime Plus',s:'Heated massage gun',p:419,i:'theragun-prime-plus',b:'Best seller'},
  {n:'JetBoots Prime',s:'Wireless compression boots',p:529,i:'jetboots-prime'},
@@ -296,25 +276,18 @@ const R=[
  {n:'Theragun Sense',s:'Guided-routine massage · 2nd gen',p:299,i:'theragun-sense',b:'New'},
  {n:'TheraFace Depuffing Wand',s:'Depuffing on the go',p:149,i:'theraface-depuffing-wand'},
  {n:'Theragun Mini Plus',s:'Compact heated massage gun',p:269,i:'theragun-mini-plus'},
- {n:'Redvion One',s:'Blue-light blocking glasses',p:59.99,was:79.99,i:'redvion-one',b:'Sale'},
+ {n:'Redvion One',s:'Blue-light blocking glasses',p:59.99,i:'redvion-one'},
  {n:'Theragun Mini',s:'Compact massage gun · 3rd gen',p:219,i:'theragun-mini'},
 ].filter((x,_,a,rit=[...document.querySelectorAll('.cats a.cat')].map(c=>c.getAttribute('href').split('#')[1]))=>!rit.includes(x.i)&&!/sauna/.test(x.i));
-R.forEach(x=>{bfPrice(x);if(BF_ON)x.b='−15%'});
 const QADD='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Add to bag';
-$('rail').innerHTML=R.map(p=>`<a class="card" href="/product#${p.i}"><div class="t">${p.b?`<span class="badge"${p.b==='Sale'||p.b==='−15%'?' style="color:var(--sale)"':''}>${p.b}</span>`:''}<img class="${p.cover?'cover':''}" src="/img/${p.i}.jpg" alt="${p.n}" loading="lazy"></div><div><div class="nm">${p.n}</div><div class="sub">${p.s}</div><div class="pr">${p.was?`<span class="now">${eur(p.p)}</span><s>${eur(p.was)}</s>`:eur(p.p)}<span class="vat">VAT not included</span></div><button class="qadd" type="button" data-add="${R.indexOf(p)}" aria-label="Add ${p.n} to bag">${QADD}</button></div></a>`).join('');
+$('rail').innerHTML=R.map(p=>`<a class="card" href="/product#${p.i}"><div class="t">${p.b?`<span class="badge">${p.b}</span>`:''}<img class="${p.cover?'cover':''}" src="/img/${p.i}.jpg" alt="${p.n}" loading="lazy"></div><div><div class="nm">${p.n}</div><div class="sub">${p.s}</div><div class="pr">${p.was?`<span class="now">${eur(p.p)}</span><s>${eur(p.was)}</s>`:eur(p.p)}<span class="vat">VAT not included</span></div><button class="qadd" type="button" data-add="${R.indexOf(p)}" aria-label="Add ${p.n} to bag">${QADD}</button></div></a>`).join('');
 const step=()=>$('rail').querySelector('.card').offsetWidth+12;
 $('prev').onclick=()=>$('rail').scrollBy({left:-step(),behavior:'smooth'});
 $('next').onclick=()=>$('rail').scrollBy({left:step(),behavior:'smooth'});
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('on'),2000)}
-$('rail').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){e.preventDefault();const x=R[+b.dataset.add];LadataBag.add({slug:x.i,n:x.n,s:x.s,p:x.p,was:x.was},b)}});
+$('rail').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){e.preventDefault();const x=R[+b.dataset.add];LadataBag.add({slug:x.i,n:x.n,s:x.s,p:x.p},b)}});
 $('nf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;try{const r=await fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;toast('Thanks, you are subscribed.');f.reset()}catch(err){toast('Something went wrong. Please try again.')}});
 document.addEventListener('click',e=>{if(e.target.closest('a.logo')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return}if(e.target.closest('a[href="#"]'))e.preventDefault()});
-function bf(){const t=BF_END-Date.now(),e=$('bfcd');
-  if(t<=0){e.textContent='Ended';return}
-  const d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60;
-  e.innerHTML=[[d,'d'],[h,'h'],[m,'m']].map(([v,l])=>`<span>${String(v).padStart(2,'0')}<small>${l}</small></span>`).join('<i>·</i>')}
-bf();setInterval(bf,30000);
-document.querySelectorAll('[data-price]').forEach(e=>{const x={p:+e.dataset.price};bfPrice(x);if(x.was)e.innerHTML=`${eur(x.p)} <s style="opacity:.55;font-weight:400">${eur(x.was)}</s>`});
 </script>
 </body>
 </html>
