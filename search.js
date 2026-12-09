@@ -1,5 +1,5 @@
 // Product search for the header. Opens a panel, filters products as you type.
-// The product list mirrors the P array in product.html (name, category, short text, price excl. VAT).
+// The product list mirrors the P array in product.html (name, category, short text, price with VAT included).
 (()=>{
 const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration massage","p":800,"out":false,"slug":"theragun-pro-plus","img":null,"cover":false},
 {"n":"Theragun Prime Plus","c":"Massage","s":"Heated massage gun","p":520,"out":false,"slug":"theragun-prime-plus","img":null,"cover":false},
@@ -31,6 +31,8 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 const eur=n=>'€'+n.toLocaleString('en-IE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ');
 P.forEach(x=>{x.k=norm(x.n+' '+x.c+' '+x.s);});
+// Current prices for the bag, so items added earlier always show today's price.
+window.LADATA_PRICES=Object.fromEntries(P.map(x=>[x.slug,x.p]));
 const css=`
 .srch{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column}
 .srch[hidden]{display:none}
