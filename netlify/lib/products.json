@@ -52,8 +52,7 @@
  "thermneck-and-upper-back": {
   "name": "ThermNeck & Upper Back",
   "price": 349,
-  "image": "img/thermneck-and-upper-back.jpg",
-  "out": true
+  "image": "img/thermneck-and-upper-back.jpg"
  },
  "thermback-led": {
   "name": "ThermBack LED",
@@ -63,20 +62,17 @@
  "recoverytherm-cube": {
   "name": "RecoveryTherm Cube",
   "price": null,
-  "image": "img/recoverytherm-cube.jpg",
-  "out": true
+  "image": "img/recoverytherm-cube.jpg"
  },
  "neck-and-chest-led": {
   "name": "Neck & Chest LED",
   "price": 399,
-  "image": "img/neck-and-chest-led.jpg",
-  "out": true
+  "image": "img/neck-and-chest-led.jpg"
  },
  "skinspa-pro": {
   "name": "SkinSpa PRO",
   "price": 399,
-  "image": "img/skinspa-pro.jpg",
-  "out": true
+  "image": "img/skinspa-pro.jpg"
  },
  "theraface-mask-glo": {
   "name": "TheraFace Mask Glo",
@@ -86,20 +82,17 @@
  "skinspa-cryocurrent": {
   "name": "SkinSpa CryoCurrent",
   "price": 299,
-  "image": "img/skinspa-cryocurrent.jpg",
-  "out": true
+  "image": "img/skinspa-cryocurrent.jpg"
  },
  "skinspa-thermled": {
   "name": "SkinSpa ThermLED",
   "price": 199,
-  "image": "img/skinspa-thermled.jpg",
-  "out": true
+  "image": "img/skinspa-thermled.jpg"
  },
  "thermface-massage": {
   "name": "ThermFace Massage",
   "price": 199,
-  "image": "img/thermface-massage.jpg",
-  "out": true
+  "image": "img/thermface-massage.jpg"
  },
  "theraface-depuffing-wand": {
   "name": "TheraFace Depuffing Wand",
