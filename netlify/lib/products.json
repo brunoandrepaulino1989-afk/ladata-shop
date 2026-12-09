@@ -114,6 +114,11 @@
   "price": 9990,
   "image": "img/eco-sauna-vidro.jpg"
  },
+ "koshi-sauna": {
+  "name": "Koshi Sauna",
+  "price": 18600,
+  "image": "img/koshi-sauna.jpg"
+ },
  "eco-sauna-mini-vidro": {
   "name": "Eco-Sauna Mini Vidro",
   "price": 6990,
