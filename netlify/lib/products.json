@@ -116,12 +116,12 @@
  },
  "komorebi-sauna": {
   "name": "Komorebi Sauna",
-  "price": 19500,
+  "price": 14750,
   "image": "img/komorebi-sauna-w.jpg"
  },
  "argent-sauna": {
   "name": "Argent Sauna",
-  "price": 22500,
+  "price": 17900,
   "image": "img/argent-sauna-w.jpg"
  },
  "eco-sauna-mini-vidro": {
