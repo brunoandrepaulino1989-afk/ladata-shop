@@ -27,7 +27,7 @@
 .ctl button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:18px;cursor:pointer}
 .ctl button:hover{background:#fff;color:var(--ink)}
 .ctl .n{font-size:12px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
-@media (max-width:760px){.ctl{bottom:auto;top:calc(100svh - 64px)}.ctl .wrap{justify-content:center}.sl .cap{padding-bottom:96px}}
+@media (max-width:760px){.ctl{bottom:auto;top:calc(100svh - 64px)}.ctl .wrap{justify-content:center}.sl .cap{padding-bottom:56px}}
 
 /* statement */
 .st{padding:clamp(80px,12vw,170px) 0;text-align:center}
@@ -112,12 +112,8 @@
 </div></header>
 
 <main>
-  <section class="hero" aria-roledescription="carousel" aria-label="Ladata">
-    <div class="sl on"><img src="/img/hp-saunas.jpg" alt="Two women talking in a light wood sauna" style="object-position:60% center"><div class="cap"><div class="wrap"><span class="eyebrow">Saunas · for business and home</span><h1>The art of <em>heat</em></h1><a class="btn" href="/saunas">Discover the saunas</a></div></div></div>
-    <div class="sl"><img src="/img/hp-icetubs.jpg" alt="Ice cubes floating in cold water"><div class="cap"><div class="wrap"><span class="eyebrow">Icetubs · for business</span><h2>Cold, <em>made calm</em></h2><a class="btn" href="/icetubs">Discover the icetubs</a></div></div></div>
-    <div class="sl"><img src="/img/loylyttaa-sauna-2.jpg" alt="The Löylyttää faceted wooden sauna on a jetty by a lake" loading="lazy"><div class="cap"><div class="wrap"><span class="eyebrow">New · Löylyttää Sauna</span><h2>Ten people, <em>one lake</em></h2><a class="btn" href="/product#loylyttaa-sauna">Discover Löylyttää</a></div></div></div>
-    <div class="sl"><img src="/img/hp-recovery.jpg" alt="The Ladata infrared sauna door in red light" style="object-position:center 55%" loading="lazy"><div class="cap"><div class="wrap"><span class="eyebrow">Online shop</span><h2>Recovery <em>equipment</em></h2><a class="btn" href="/recovery">Visit the shop</a></div></div></div>
-    <div class="ctl"><div class="wrap"><span class="n" id="hn">01 / 04</span><button type="button" id="hp" aria-label="Previous slide">←</button><button type="button" id="hx" aria-label="Next slide">→</button></div></div>
+  <section class="hero" aria-label="Ladata">
+    <div class="sl on"><img src="/img/hp-icetubs.jpg" alt="Ice cubes floating in cold water"><div class="cap"><div class="wrap"><span class="eyebrow">Icetubs · for business</span><h1>Cold, <em>made calm</em></h1><a class="btn" href="/icetubs">Discover the icetubs</a></div></div></div>
   </section>
 
   <section class="st"><div class="wrap rv">
@@ -182,13 +178,6 @@
 <script src="/hp-data.js"></script>
 <script src="/hp.js"></script>
 <script>
-// hero slider
-(()=>{const s=[...document.querySelectorAll('.sl')],n=document.getElementById('hn');let i=0,t;
- const go=k=>{s[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');s[i].querySelector('img').loading='eager';n.textContent=String(i+1).padStart(2,'0')+' / '+String(s.length).padStart(2,'0');run()};
- const run=()=>{clearTimeout(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setTimeout(()=>go(i+1),6500)};
- document.getElementById('hp').onclick=()=>go(i-1);document.getElementById('hx').onclick=()=>go(i+1);run();
- s.slice(1).forEach(x=>{const im=new Image();im.src=x.querySelector('img').src});
-})();
 // collection rail: ambient photos, no prices
 (()=>{const r=document.getElementById('rail'),L=[...HP.S,...HP.I];
  r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${x.a}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
