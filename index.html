@@ -130,7 +130,7 @@
   </div></section>
 
   <section class="col">
-    <div class="wrap ch rv"><div><span class="eyebrow" style="color:var(--muted)">The collection</span><h2>Find your sauna</h2></div><div class="arr three"><button type="button" data-r="-1" aria-label="Scroll left">←</button><button type="button" data-r="1" aria-label="Scroll right">→</button></div></div>
+    <div class="wrap ch rv"><div><h2>Statement Saunas</h2></div><div class="arr three"><button type="button" data-r="-1" aria-label="Scroll left">←</button><button type="button" data-r="1" aria-label="Scroll right">→</button></div></div>
     <div class="rail three" id="rail"></div>
   </section>
 
@@ -182,7 +182,8 @@
 <script>
 // collection rail: ambient photos, no prices
 (()=>{const r=document.getElementById('rail'),L=['aegis-sauna','argent-sauna','diamanto-sauna'].map(k=>HP.S.find(x=>x.slug===k));
- r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${x.a}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
+ const DA={'diamanto-sauna':'diamanto-sauna-hp.jpg'};
+ r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${DA[x.slug]||x.a}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>r.scrollBy({left:+b.dataset.r*r.querySelector('.pc').offsetWidth*1.04,behavior:'smooth'}));
 })();
 </script>
