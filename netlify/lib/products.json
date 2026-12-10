@@ -109,46 +109,6 @@
   "price": 210,
   "image": "img/smartgoggles.jpg"
  },
- "eco-sauna-vidro": {
-  "name": "Eco-Sauna Vidro",
-  "price": 12300,
-  "image": "img/eco-sauna-vidro.jpg"
- },
- "komorebi-sauna": {
-  "name": "Komorebi Sauna",
-  "price": 16840,
-  "image": "img/komorebi-sauna-w.jpg"
- },
- "argent-sauna": {
-  "name": "Argent Sauna",
-  "price": 17900,
-  "image": "img/argent-sauna-w.jpg"
- },
- "aegis-sauna": {
-  "name": "Aegis Sauna",
-  "price": 34800,
-  "image": "img/aegis-sauna-w.jpg"
- },
- "diamanto-sauna": {
-  "name": "Diamanto Sauna",
-  "price": 47600,
-  "image": "img/diamanto-sauna-w.jpg"
- },
- "loylyttaa-sauna": {
-  "name": "Löylyttää Sauna",
-  "price": 36800,
-  "image": "img/loylyttaa-sauna-wf.jpg"
- },
- "eco-sauna-mini-vidro": {
-  "name": "Eco-Sauna Mini Vidro",
-  "price": 8600,
-  "image": "img/eco-sauna-mini-vidro.jpg"
- },
- "ladata-pro-icetub": {
-  "name": "Ladata Pro-Icetub",
-  "price": 19800,
-  "image": "img/ladata-pro-icetub-w2.jpg"
- },
  "ladata-body-oil": {
   "name": "Ladata Body Oil",
   "price": 25,

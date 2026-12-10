@@ -73,7 +73,7 @@ function el(h){const d=document.createElement('div');d.innerHTML=h.trim();return
 function img(x){return `<div class="lb-img"><img src="/img/${esc(x.slug)}.jpg" alt="" onerror="this.remove()"></div>`}
 function price(x){return x.p==null?'<span style="color:#6b6b6b;font-size:13px">Price to be<br>confirmed</span>':eur(x.p*x.q)}
 // Bring prices of items added earlier up to date with the current catalogue.
-function reprice(){const L=window.LADATA_PRICES;if(!L)return;let ch=false;items.forEach(x=>{if(x.slug in L&&L[x.slug]!==x.p){x.p=L[x.slug];ch=true}});if(ch)save()}
+function reprice(){const L=window.LADATA_PRICES;if(!L)return;let ch=false;const k=items.length;items=items.filter(x=>!(x.slug in L&&L[x.slug]==null&&/sauna|icetub/.test(x.slug)));if(items.length!==k)ch=true;items.forEach(x=>{if(x.slug in L&&L[x.slug]!==x.p){x.p=L[x.slug];ch=true}});if(ch)save()}
 function paint(){reprice();
   document.querySelectorAll('#bagN').forEach(b=>b.textContent=count());
   if(!drawer)return;

@@ -20,6 +20,11 @@
   status = 200
 
 [[redirects]]
+  from = "/recovery"
+  to = "/recovery.html"
+  status = 200
+
+[[redirects]]
   from = "/shipping"
   to = "/shipping.html"
   status = 200
