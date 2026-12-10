@@ -69,8 +69,8 @@
 .rail::-webkit-scrollbar{display:none}
 @media (min-width:900px){.rail.three{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}.ch .arr.three{display:none}}
 .pc{scroll-snap-align:start;display:flex;flex-direction:column}
-.pc .im{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
-.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.pc .im{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.pc .im img{width:100%;height:100%;object-fit:contain;transition:transform 1.2s ease}
 .pc:hover .im img{transform:scale(1.04)}
 .pc .tag{position:absolute;top:14px;left:14px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:var(--ink);padding:6px 10px}
 .pc .tag.red{background:var(--red);color:#fff}
@@ -130,8 +130,8 @@
   </div></section>
 
   <section class="col">
-    <div class="wrap ch rv"><div><h2>Statement Saunas</h2></div><div class="arr three"><button type="button" data-r="-1" aria-label="Scroll left">←</button><button type="button" data-r="1" aria-label="Scroll right">→</button></div></div>
-    <div class="rail three" id="rail"></div>
+    <div class="wrap ch rv"><div><h2>Statement Saunas</h2></div><div class="arr"><button type="button" data-r="-1" aria-label="Scroll left">←</button><button type="button" data-r="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="rail"></div>
   </section>
 
   <section class="fb">
@@ -181,9 +181,8 @@
 <script src="/hp.js"></script>
 <script>
 // collection rail: ambient photos, no prices
-(()=>{const r=document.getElementById('rail'),L=['aegis-sauna','argent-sauna','diamanto-sauna'].map(k=>HP.S.find(x=>x.slug===k));
- const DA={'diamanto-sauna':'diamanto-sauna-hp.jpg'};
- r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${DA[x.slug]||x.a}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
+(()=>{const r=document.getElementById('rail'),L=['komorebi-sauna','argent-sauna','aegis-sauna','diamanto-sauna','loylyttaa-sauna'].map(k=>HP.S.find(x=>x.slug===k));
+ r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${x.w}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>r.scrollBy({left:+b.dataset.r*r.querySelector('.pc').offsetWidth*1.04,behavior:'smooth'}));
 })();
 </script>
