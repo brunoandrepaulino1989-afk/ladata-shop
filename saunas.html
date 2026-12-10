@@ -17,6 +17,12 @@
 .ph .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,8vh,90px)}
 .ph h1{margin:16px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,140px);line-height:.9;letter-spacing:-.02em}
 .ph p{margin:18px 0 0;max-width:46ch;font-size:16px;opacity:.92}
+/* split hero: the photo is shown at about half the screen width so it stays sharp */
+.ph.split{display:grid;grid-template-columns:1fr minmax(0,min(56%,860px));background:var(--ink)}
+.ph.split img{position:relative;inset:auto;grid-column:2;grid-row:1;height:100%;width:100%}
+.ph.split::after{display:block;position:relative;inset:auto;grid-column:2;grid-row:1;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,0) 28%)}
+.ph.split .wrap{grid-column:1;grid-row:1;width:100%;padding-top:110px}
+@media (max-width:900px){.ph.split{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:0}.ph.split img{grid-column:1;grid-row:2;height:auto;aspect-ratio:4/3}.ph.split .wrap{grid-row:1;padding-top:150px;padding-bottom:40px}.ph.split::after{display:none}}
 .bc{padding:22px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .bc a:hover{color:var(--ink)}
 .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 20px;padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,140px)}
@@ -61,7 +67,7 @@
   <nav aria-label="Main"><a href="/saunas" aria-current="page">Saunas</a><a href="/icetubs">Icetubs</a><a href="/recovery">Recovery Equipment</a></nav>
 </div></header>
 <main>
-  <section class="ph"><img src="/img/saunas-hero-argent.jpg" alt="The Argent mirrored glass sauna in a garden" style="object-position:center 55%"><div class="wrap"><span class="eyebrow">Seven models · 3 to 10 people</span><h1>Saunas</h1><p>Wood, mirrored glass, steel and glass. For spas, hotels, clubs and private homes, delivered all over Europe. Prices on request.</p></div></section>
+  <section class="ph split"><img src="/img/saunas-hero-loylyttaa.jpg" alt="The Löylyttää faceted wooden sauna on a jetty by a lake" style="object-position:center 60%"><div class="wrap"><span class="eyebrow">Seven models · 3 to 10 people</span><h1>Saunas</h1><p>Wood, mirrored glass, steel and glass. For spas, hotels, clubs and private homes, delivered all over Europe. Prices on request.</p></div></section>
   <div class="wrap"><div class="bc"><a href="/">Home</a> / Saunas</div>
   <div class="gr" id="g"></div>
   </div>
