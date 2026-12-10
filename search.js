@@ -23,7 +23,7 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"TheraFace Depuffing Wand","c":"Skin & LED","s":"Depuffing on the go","p":190,"out":false,"slug":"theraface-depuffing-wand","img":null,"cover":false},
 {"n":"Redvion One","c":"Sleep","s":"Blue-light blocking glasses","p":75,"out":false,"slug":"redvion-one","img":null,"cover":false},
 {"n":"SmartGoggles","c":"Sleep","s":"Eye mask with heat and vibration · 2nd gen","p":210,"out":false,"slug":"smartgoggles","img":null,"cover":false},
-{"n":"Komorebi Sauna","c":"Saunas","s":"Slatted wooden sauna for up to 5 people","p":14750,"out":false,"slug":"komorebi-sauna","img":"komorebi-sauna-w.jpg","cover":true},
+{"n":"Komorebi Sauna","c":"Saunas","s":"Slatted wooden sauna for up to 5 people","p":16840,"out":false,"slug":"komorebi-sauna","img":"komorebi-sauna-w.jpg","cover":true},
 {"n":"Argent Sauna","c":"Saunas","s":"Mirrored glass sauna for up to 5 people","p":17900,"out":false,"slug":"argent-sauna","img":"argent-sauna-w.jpg","cover":true},
 {"n":"Aegis Sauna","c":"Saunas","s":"Polished steel sauna for up to 10 people","p":34800,"out":false,"slug":"aegis-sauna","img":"aegis-sauna-w.jpg","cover":true},
 {"n":"Diamanto Sauna","c":"Saunas","s":"Faceted mirrored sauna for up to 6 people","p":47600,"out":false,"slug":"diamanto-sauna","img":"diamanto-sauna-w.jpg","cover":true},
