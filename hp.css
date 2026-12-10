@@ -27,8 +27,8 @@ img{display:block;max-width:100%}
 @media (max-width:760px){
   .hd .wrap{flex-direction:column;height:auto;padding-block:14px 12px;gap:12px}
   .hd .logo img{height:28px}
-  .hd nav{gap:6px;width:100%;justify-content:center}
-  .hd nav a{font-size:10px;letter-spacing:.12em;padding:9px 12px;white-space:nowrap}
+  .hd nav{gap:4px;width:100%;justify-content:center;flex-wrap:wrap}
+  .hd nav a{font-size:9px;letter-spacing:.06em;padding:8px 9px;white-space:nowrap}
 }
 
 /* buttons */
