@@ -25,7 +25,7 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"SmartGoggles","c":"Sleep","s":"Eye mask with heat and vibration · 2nd gen","p":210,"out":false,"slug":"smartgoggles","img":null,"cover":false},
 {"n":"Komorebi Sauna","c":"Saunas","s":"Slatted wooden sauna for up to 5 people","p":14750,"out":false,"slug":"komorebi-sauna","img":"komorebi-sauna-w.jpg","cover":true},
 {"n":"Argent Sauna","c":"Saunas","s":"Mirrored glass sauna for up to 5 people","p":17900,"out":false,"slug":"argent-sauna","img":"argent-sauna-w.jpg","cover":true},
-{"n":"Aegis Sauna","c":"Saunas","s":"Polished steel sauna for up to 10 people","p":34000,"out":false,"slug":"aegis-sauna","img":"aegis-sauna-w.jpg","cover":true},
+{"n":"Aegis Sauna","c":"Saunas","s":"Polished steel sauna for up to 10 people","p":34800,"out":false,"slug":"aegis-sauna","img":"aegis-sauna-w.jpg","cover":true},
 {"n":"Eco-Sauna Vidro","c":"Saunas","s":"Glass steam sauna for up to 6 people","p":12300,"out":false,"slug":"eco-sauna-vidro","img":"eco-sauna-vidro-r.jpg","cover":true},
 {"n":"Eco-Sauna Mini Vidro","c":"Saunas","s":"Compact glass steam sauna for up to 3 people","p":8600,"out":false,"slug":"eco-sauna-mini-vidro","img":"eco-sauna-mini-vidro-r.jpg","cover":true},
 {"n":"MaxPerformance Test","c":"BioMarkers Test","s":"At-home blood test · 10 biomarkers","p":160,"out":false,"slug":"maxperformance-test","img":null,"cover":true},
