@@ -30,6 +30,7 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"Löylyttää Sauna","c":"Saunas","s":"Faceted wooden sauna for up to 10 people","p":36800,"out":false,"slug":"loylyttaa-sauna","img":"loylyttaa-sauna-wf.jpg","cover":true},
 {"n":"Eco-Sauna Vidro","c":"Saunas","s":"Glass steam sauna for up to 6 people","p":12300,"out":false,"slug":"eco-sauna-vidro","img":"eco-sauna-vidro-r.jpg","cover":true},
 {"n":"Eco-Sauna Mini Vidro","c":"Saunas","s":"Compact glass steam sauna for up to 3 people","p":8600,"out":false,"slug":"eco-sauna-mini-vidro","img":"eco-sauna-mini-vidro-r.jpg","cover":true},
+{"n":"Ladata Pro-Icetub","c":"Icetubs","s":"Stainless steel ice tub for business, for up to 2 people","p":19800,"out":false,"slug":"ladata-pro-icetub","img":"ladata-pro-icetub-w.jpg","cover":true},
 {"n":"MaxPerformance Test","c":"BioMarkers Test","s":"At-home blood test · 10 biomarkers","p":160,"out":false,"slug":"maxperformance-test","img":null,"cover":true},
 {"n":"Ladata Body Oil","c":"Body care","s":"Muscles & Mind Recovery","p":25,"out":false,"slug":"ladata-body-oil","img":"ladata-body-oil-w.jpg","cover":false}];
 const eur=n=>'€'+n.toLocaleString('en-IE',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});

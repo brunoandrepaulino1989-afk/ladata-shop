@@ -144,6 +144,11 @@
   "price": 8600,
   "image": "img/eco-sauna-mini-vidro.jpg"
  },
+ "ladata-pro-icetub": {
+  "name": "Ladata Pro-Icetub",
+  "price": 19800,
+  "image": "img/ladata-pro-icetub-w.jpg"
+ },
  "ladata-body-oil": {
   "name": "Ladata Body Oil",
   "price": 25,
