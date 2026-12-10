@@ -8,167 +8,192 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/hp.css">
 <style>
-:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#e3e3e1;--cream:#f6f1e7;--red:#b0141f;--font:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wrap{max-width:1600px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
-@media (min-width:900px){.wrap{padding-inline:40px}}
+/* hero slider */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111;color:#fff}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.sl.on{opacity:1;pointer-events:auto}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
+.sl.on img{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.05) 55%),linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0) 22%)}
+.sl .cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding-bottom:clamp(56px,10vh,110px)}
+.sl .cap .eyebrow{opacity:.9;margin-bottom:18px}
+.sl h1,.sl h2{margin:0 0 30px;font-family:var(--serif);font-weight:400;font-size:clamp(46px,8vw,124px);line-height:.92;letter-spacing:-.02em;max-width:12ch}
+.sl h1 em,.sl h2 em{font-style:italic}
+.ctl{position:absolute;z-index:2;right:0;left:0;bottom:clamp(56px,10vh,110px);pointer-events:none}
+.ctl .wrap{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.ctl button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:18px;cursor:pointer}
+.ctl button:hover{background:#fff;color:var(--ink)}
+.ctl .n{font-size:12px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.ctl{bottom:auto;top:calc(100svh - 64px)}.ctl .wrap{justify-content:center}.sl .cap{padding-bottom:96px}}
 
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:32px;height:68px}
-.logo img{height:34px;width:auto}
-nav{display:flex;gap:28px;font-size:15px;font-weight:500;margin-left:auto}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-nav a.shop{border:1px solid var(--ink);border-radius:999px;padding:8px 16px}
-nav a.shop:hover{text-decoration:none;background:var(--ink);color:#fff}
-@media (max-width:720px){header .wrap{flex-wrap:wrap;height:auto;padding-block:12px;row-gap:10px}nav{margin-left:0;width:100%;gap:18px;font-size:14px;align-items:center}nav a.shop{padding:6px 12px;margin-left:auto}}
+/* statement */
+.st{padding:clamp(80px,12vw,170px) 0;text-align:center}
+.st p.big{margin:22px auto 0;max-width:24ch;font-family:var(--serif);font-size:clamp(32px,4.2vw,62px);line-height:1.08;letter-spacing:-.01em}
+.st p.sm{margin:26px auto 0;max-width:56ch;color:var(--muted);font-size:16px}
 
-/* three doors */
-.doors{display:grid;grid-template-columns:repeat(3,1fr);height:min(82vh,780px);min-height:480px}
-.door{position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
-.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.door:hover img{transform:scale(1.04)}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 58%)}
-.door .t{position:relative;z-index:1;padding:28px 28px 32px;width:100%}
-.door small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:8px}
-.door b{display:block;font-size:clamp(28px,3.2vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1}
-.door span{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:2px}
-@media (max-width:900px){.doors{grid-template-columns:1fr;height:auto;min-height:0}.door{height:62vw;min-height:260px}}
+/* two worlds */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;color:#fff}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 50%)}
+.tile .t{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(24px,3vw,44px)}
+.tile .t .eyebrow{margin-bottom:12px;opacity:.9}
+.tile h3{margin:0 0 20px;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:.95}
+@media (max-width:760px){.two{grid-template-columns:1fr}.tile{aspect-ratio:4/5}}
 
-.intro{padding:64px 0 24px;text-align:center}
-.intro h1{margin:0 auto;max-width:22ch;font-size:clamp(30px,4vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.03}
-.intro p{margin:16px auto 0;max-width:60ch;color:var(--muted);font-size:17px}
+/* full-bleed */
+.fb{position:relative;margin-top:clamp(80px,10vw,150px);height:min(92vh,900px);min-height:480px;overflow:hidden;color:#fff}
+.fb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fb::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
+.fb .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.fb h2{margin:18px 0 18px;font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,96px);line-height:.95;max-width:11ch}
+.fb p{margin:0 0 32px;max-width:40ch;font-size:16px;opacity:.92}
+.fb .row{display:flex;gap:12px;flex-wrap:wrap}
+.fb .btn.ghost{background:transparent;color:#fff}
+.fb .btn.ghost:hover{background:#fff;color:var(--ink)}
 
-section.range{padding:56px 0 24px}
-.rh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.rh h2{margin:6px 0 0;font-size:clamp(30px,3.4vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1}
-.rh p{margin:0;color:var(--muted);max-width:52ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
-.card{border:1px solid var(--line);display:flex;flex-direction:column;background:#fff}
-.card .im{position:relative;aspect-ratio:1/1;background:#fff;display:block;border-bottom:1px solid var(--line)}
-.card .im img{width:100%;height:100%;object-fit:contain}
-.badges{position:absolute;top:12px;left:12px;display:flex;gap:6px}
-.badge{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);padding:3px 8px;border-radius:2px}
-.badge.stock{background:var(--red);border-color:var(--red);color:#fff}
-.badge.biz{background:var(--ink);border-color:var(--ink);color:#fff}
-.card .in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card .nm{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.card .sub{color:var(--muted);font-size:14px}
-.card .sz{color:var(--muted);font-size:13px}
-.card .rq{margin:10px 0 14px;font-size:14px;font-weight:600}
-.card .more{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--muted);margin-top:12px;align-self:flex-start}
-.card .lead-btns{margin-top:auto}
-.card .lead-btn{font-size:13.5px;padding:10px 12px}
+/* collection carousel */
+.col{padding:clamp(80px,10vw,150px) 0 0}
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.ch h2{margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.95}
+.ch .arr{display:flex;gap:10px}
+.ch .arr button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.ch .arr button:hover{background:var(--ink);color:#fff}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,400px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:16px;scroll-padding-inline:16px}
+@media (min-width:900px){.rail{padding-inline:max(48px,calc((100vw - 1640px)/2 + 48px));scroll-padding-inline:max(48px,calc((100vw - 1640px)/2 + 48px))}}
+.rail::-webkit-scrollbar{display:none}
+.pc{scroll-snap-align:start;display:flex;flex-direction:column}
+.pc .im{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.pc:hover .im img{transform:scale(1.04)}
+.pc .tag{position:absolute;top:14px;left:14px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:var(--ink);padding:6px 10px}
+.pc .tag.red{background:var(--red);color:#fff}
+.pc .tag.blk{background:var(--ink);color:#fff}
+.pc .in{padding:18px 0 0;display:flex;flex-direction:column;gap:6px}
+.pc .nm{font-family:var(--serif);font-size:28px;line-height:1.05}
+.pc .sub{color:var(--muted);font-size:14px}
+.pc .gp{margin-top:10px;align-self:flex-start;background:none;border:0;padding:0 0 4px;border-bottom:1px solid var(--red);color:var(--red);font:600 12px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 
-.band{margin:64px 0 0;background:var(--cream)}
-.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
-.band .img{min-height:420px;position:relative;overflow:hidden}
-.band .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band .txt{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.band h2{margin:0;font-size:clamp(28px,3vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
-.band p{margin:0;color:#444;max-width:46ch}
-.btn{display:inline-block;align-self:flex-start;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;background:var(--ink);color:#fff}
-.btn.line{background:none;color:var(--ink);border:1px solid var(--ink)}
-.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-@media (max-width:900px){.band .wrap{grid-template-columns:1fr;padding:0}.band .img{min-height:0;aspect-ratio:4/3}.band .txt{padding:32px 16px}}
+/* for business */
+.biz{margin-top:clamp(80px,10vw,150px);background:var(--sand)}
+.biz .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.biz .tx{padding:clamp(48px,7vw,110px) clamp(16px,5vw,90px);display:flex;flex-direction:column;justify-content:center}
+.biz h2{margin:16px 0 28px;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,68px);line-height:.98}
+.biz ol{list-style:none;margin:0 0 36px;padding:0;display:flex;flex-direction:column;gap:22px;counter-reset:b}
+.biz li{display:grid;grid-template-columns:44px 1fr;counter-increment:b}
+.biz li::before{content:"0" counter(b);font-family:var(--serif);font-size:22px;line-height:1.1;color:var(--muted)}
+.biz li b{display:block;font-size:15px;margin-bottom:4px}
+.biz li span{color:#55524d;font-size:14.5px}
+.biz .im{position:relative;min-height:620px}
+.biz .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.biz .row{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.biz .wrap{grid-template-columns:1fr}.biz .im{min-height:0;aspect-ratio:4/5;order:-1}}
 
-.why{padding:64px 0}
-.why .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.why b{display:block;font-size:17px;margin-bottom:6px}
-.why p{margin:0;color:var(--muted)}
-@media (max-width:900px){.why .wrap{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-block:48px;font-size:14px}
-footer h4{margin:0 0 12px;font-size:13px;font-weight:600}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
-footer ul a:hover{color:var(--ink);text-decoration:underline}
-footer .logo img{height:56px}
-footer .bot{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:20px}
-@media (max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+/* inside */
+.ins{padding:clamp(80px,10vw,150px) 0}
+.ins .g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ins a{display:block}
+.ins .im{aspect-ratio:3/4;overflow:hidden}
+.ins .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.ins a:hover .im img{transform:scale(1.04)}
+.ins h3{margin:20px 0 6px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.ins p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:900px){.ins .g{grid-template-columns:1fr}.ins .im{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header class="hd"><div class="wrap">
   <a class="logo" href="/" aria-label="Ladata homepage"><img src="/img/ladata-logo.png" alt="Ladata, House of Human Optimisation"></a>
-  <nav aria-label="Main"><a href="#saunas">Saunas</a><a href="#icetubs">Icetubs</a><a class="shop" href="/recovery">Recovery Equipment</a></nav>
+  <nav aria-label="Main"><a href="/saunas">Saunas</a><a href="/icetubs">Icetubs</a><a href="/recovery">Recovery Equipment</a></nav>
 </div></header>
 
 <main>
-  <section class="doors" aria-label="Saunas, Icetubs and Recovery Equipment">
-    <a class="door" href="#saunas"><img src="/img/hp-saunas.jpg" alt="Two women talking in a light wood sauna with a Harvia heater" style="object-position:62% center"><div class="t"><small>For business and home</small><b>Saunas</b><span>See the saunas →</span></div></a>
-    <a class="door" href="#icetubs"><img src="/img/hp-icetubs.jpg" alt="Ice cubes floating in a cold plunge"><div class="t"><small>For business</small><b>Icetubs</b><span>See the ice tubs →</span></div></a>
-    <a class="door" href="/recovery"><img src="/img/hp-recovery.jpg" alt="A man stepping into the Ladata infrared sauna" style="object-position:center 60%"><div class="t"><small>Online shop</small><b>Recovery Equipment</b><span>Visit the shop →</span></div></a>
+  <section class="hero" aria-roledescription="carousel" aria-label="Ladata">
+    <div class="sl on"><img src="/img/hp-saunas.jpg" alt="Two women talking in a light wood sauna" style="object-position:60% center"><div class="cap"><div class="wrap"><span class="eyebrow">Saunas · for business and home</span><h1>The art of <em>heat</em></h1><a class="btn" href="/saunas">Discover the saunas</a></div></div></div>
+    <div class="sl"><img src="/img/hp-icetubs.jpg" alt="Ice cubes floating in cold water"><div class="cap"><div class="wrap"><span class="eyebrow">Icetubs · for business</span><h2>Cold, <em>made calm</em></h2><a class="btn" href="/icetubs">Discover the icetubs</a></div></div></div>
+    <div class="sl"><img src="/img/loylyttaa-sauna-2.jpg" alt="The Löylyttää faceted wooden sauna on a jetty by a lake" loading="lazy"><div class="cap"><div class="wrap"><span class="eyebrow">New · Löylyttää Sauna</span><h2>Ten people, <em>one lake</em></h2><a class="btn" href="/product#loylyttaa-sauna">Discover Löylyttää</a></div></div></div>
+    <div class="sl"><img src="/img/hp-recovery.jpg" alt="The Ladata infrared sauna door in red light" style="object-position:center 55%" loading="lazy"><div class="cap"><div class="wrap"><span class="eyebrow">Online shop</span><h2>Recovery <em>equipment</em></h2><a class="btn" href="/recovery">Visit the shop</a></div></div></div>
+    <div class="ctl"><div class="wrap"><span class="n" id="hn">01 / 04</span><button type="button" id="hp" aria-label="Previous slide">←</button><button type="button" id="hx" aria-label="Next slide">→</button></div></div>
   </section>
 
-  <section class="intro"><div class="wrap">
-    <h1>Heat and cold, built for spas, clubs and homes</h1>
-    <p>The saunas and ice tubs we use and recommend at Ladata, the House of Human Optimisation in Matosinhos. Ask us for a price or download the technical sheet of each model.</p>
+  <section class="st"><div class="wrap rv">
+    <span class="eyebrow" style="color:var(--muted)">Ladata · House of Human Optimisation</span>
+    <p class="big">Heat and cold, designed for spaces that care about the body.</p>
+    <p class="sm">The saunas and ice tubs we use and recommend at Ladata in Matosinhos, for spas, gyms, hotels, clinics and private homes. Delivered all over Europe.</p>
   </div></section>
 
-  <section class="range" id="saunas"><div class="wrap">
-    <div class="rh"><div><span class="eyebrow">Saunas</span><h2>Saunas</h2></div><p>Wood, mirrored glass and steel, from 3 to 10 people. Delivered all over Europe, installation arranged with you.</p></div>
-    <div class="grid" id="gS"></div>
+  <section><div class="wrap two">
+    <a class="tile rv" href="/saunas"><img src="/img/komorebi-sauna-5.jpg" alt="Inside a slatted wooden sauna with warm light and a Harvia heater" loading="lazy"><div class="t"><span class="eyebrow">Seven models</span><h3>Saunas</h3><span class="link">Explore</span></div></a>
+    <a class="tile rv" href="/icetubs"><img src="/img/ladata-pro-icetub-2.jpg" alt="Three Ladata Pro-Icetubs in a dark spa" loading="lazy"><div class="t"><span class="eyebrow">For business</span><h3>Icetubs</h3><span class="link">Explore</span></div></a>
   </div></section>
 
-  <section class="range" id="icetubs"><div class="wrap">
-    <div class="rh"><div><span class="eyebrow">Icetubs</span><h2>Icetubs</h2></div><p>Stainless steel cold plunges for spas, gyms, clinics, hotels and sports clubs.</p></div>
-    <div class="grid" id="gI"></div>
-  </div></section>
+  <section class="col">
+    <div class="wrap ch rv"><div><span class="eyebrow" style="color:var(--muted)">The collection</span><h2>Find your sauna</h2></div><div class="arr"><button type="button" data-r="-1" aria-label="Scroll left">←</button><button type="button" data-r="1" aria-label="Scroll right">→</button></div></div>
+    <div class="rail" id="rail"></div>
+  </section>
 
-  <section class="band"><div class="wrap">
-    <div class="img"><img src="/img/hp-recovery.jpg" alt="The Ladata infrared sauna door" loading="lazy" style="object-position:center 55%"></div>
-    <div class="txt">
-      <span class="eyebrow">Recovery Equipment</span>
-      <h2>Massage guns, compression boots, LED and more</h2>
-      <p>Our online shop has the recovery tech we use every day at Ladata, with prices online and shipping all over Europe.</p>
-      <div class="ctas"><a class="btn" href="/recovery">Visit the online shop</a><a class="btn line" href="/shop#all">All products</a></div>
+  <section class="fb">
+    <img src="/img/diamanto-sauna-5.jpg" alt="Inside the Diamanto sauna, wooden benches facing a glass wall and a pool" loading="lazy">
+    <div class="wrap rv">
+      <span class="eyebrow">Diamanto Sauna</span>
+      <h2>A diamond for <em style="font-style:italic">ten</em></h2>
+      <p>Mirrored facets outside, warm wood inside, and a glass front that keeps the view in the room.</p>
+      <div class="row"><button type="button" class="btn red" data-lead="price" data-slug="diamanto-sauna" data-name="Diamanto Sauna">Price request</button><a class="btn ghost" href="/product#diamanto-sauna" style="border-color:#fff">See the sauna</a></div>
     </div>
+  </section>
+
+  <section class="biz"><div class="wrap">
+    <div class="tx rv">
+      <span class="eyebrow" style="color:var(--muted)">For spas, gyms, hotels and clinics</span>
+      <h2>Build your heat and cold area</h2>
+      <ol>
+        <li><div><b>Choose the models</b><span>Saunas from 3 to 10 people and a commercial ice tub, tested at Ladata.</span></div></li>
+        <li><div><b>Get the technical sheets</b><span>Measurements, power and installation needs for your architect, in one PDF.</span></div></li>
+        <li><div><b>Ask for a price</b><span>We answer within one working day with price and delivery time to your address.</span></div></li>
+      </ol>
+      <div class="row"><a class="btn dark" href="/icetubs">See the Pro-Icetub</a><a class="btn dark" href="mailto:sales@ladata.shop" style="background:transparent;color:var(--ink)">sales@ladata.shop</a></div>
+    </div>
+    <div class="im"><img src="/img/ladata-pro-icetub-3.jpg" alt="Two ice tubs in a spa with dark stone walls and plants" loading="lazy"></div>
   </div></section>
 
-  <section class="why"><div class="wrap">
-    <div><b>Tested at Ladata</b><p>Try contrast therapy at Ladata Matosinhos before you choose. <a href="https://www.bookladata.com/appointments" style="text-decoration:underline">Book a session</a>.</p></div>
-    <div><b>For business</b><p>We help spas, gyms, hotels and clinics plan their heat and cold area, with technical sheets for every model.</p></div>
-    <div><b>Delivered all over Europe</b><p>Delivery is arranged with you after the order. Installation is not included.</p></div>
+  <section class="ins"><div class="wrap">
+    <div class="ch rv"><div><span class="eyebrow" style="color:var(--muted)">Inside</span><h2>Made to stay in</h2></div></div>
+    <div class="g">
+      <a class="rv" href="/product#loylyttaa-sauna"><div class="im"><img src="/img/loylyttaa-sauna-4.jpg" alt="Inside the Löylyttää sauna, wooden benches and a diamond window" loading="lazy"></div><h3>Löylyttää</h3><p>Faceted wood, lake light</p></a>
+      <a class="rv" href="/product#argent-sauna"><div class="im"><img src="/img/argent-sauna-7.jpg" alt="Inside the Argent sauna, wooden benches and a glass door" loading="lazy"></div><h3>Argent</h3><p>A mirrored cube in the garden</p></a>
+      <a class="rv" href="/recovery"><div class="im"><img src="/img/hp-recovery.jpg" alt="The Ladata infrared sauna door in red light" loading="lazy" style="object-position:center 60%"></div><h3>Recovery Equipment</h3><p>Massage, compression, LED and more, in our online shop</p></a>
+    </div>
   </div></section>
 </main>
 
-<footer><div class="wrap">
-  <div><a class="logo" href="/" aria-label="Ladata homepage"><img src="/img/ladata-logo.png" alt="Ladata, House of Human Optimisation"></a><p style="color:var(--muted);max-width:30ch;margin:8px 0 0">House of Human Optimisation. Matosinhos, with Leiria coming soon.</p></div>
-  <div><h4>Ladata</h4><ul><li><a href="#saunas">Saunas</a></li><li><a href="#icetubs">Icetubs</a></li><li><a href="/recovery">Recovery Equipment</a></li><li><a href="/shop#all">Online shop</a></li></ul></div>
+<footer class="ft"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="Ladata homepage"><img src="/img/ladata-logo.png" alt="Ladata, House of Human Optimisation"></a><p>House of Human Optimisation. Matosinhos, with Leiria coming soon.</p></div>
+  <div><h4>Ladata</h4><ul><li><a href="/saunas">Saunas</a></li><li><a href="/icetubs">Icetubs</a></li><li><a href="/recovery">Recovery Equipment</a></li><li><a href="/shop#all">Online shop</a></li></ul></div>
   <div><h4>Help</h4><ul><li><a href="mailto:sales@ladata.shop">sales@ladata.shop</a></li><li><a href="/contact">Contact</a></li><li><a href="/shipping">Shipping</a></li><li><a href="/terms">Terms &amp; Conditions</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></div>
   <div><h4>The Club</h4><ul><li><a href="https://www.bookladata.com/appointments">Book a session</a></li><li><a href="https://www.bookladata.com/memberships">Memberships &amp; packs</a></li><li><a href="https://www.instagram.com/ladata_humanoptimisation/">Instagram</a></li></ul></div>
   <div class="bot"><span>© 2026 Ladata Portugal, Lda · NIF 518236870</span><span><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></span></div>
 </div></footer>
 
 <script src="/leads.js"></script>
+<script src="/hp-data.js"></script>
+<script src="/hp.js"></script>
 <script>
-const S=[
- {n:'Komorebi Sauna',slug:'komorebi-sauna',img:'komorebi-sauna-w.jpg',s:'Slatted wooden sauna for up to 5 people',z:'224 × 175 × 200 cm'},
- {n:'Argent Sauna',slug:'argent-sauna',img:'argent-sauna-w.jpg',s:'Mirrored glass sauna for up to 5 people',z:'220 × 180 × 220 cm'},
- {n:'Aegis Sauna',slug:'aegis-sauna',img:'aegis-sauna-w.jpg',s:'Polished steel sauna for up to 10 people',z:'300 × 220 × 230 cm'},
- {n:'Diamanto Sauna',slug:'diamanto-sauna',img:'diamanto-sauna-w.jpg',s:'Faceted mirrored sauna for up to 10 people',z:'320 × 260 × 250 cm'},
- {n:'Löylyttää Sauna',slug:'loylyttaa-sauna',img:'loylyttaa-sauna-wf.jpg',s:'Faceted wooden sauna for up to 10 people',z:'320 × 260 × 250 cm'},
- {n:'Eco-Sauna Vidro',slug:'eco-sauna-vidro',img:'eco-sauna-vidro.jpg',s:'Glass steam sauna for up to 6 people',z:'172 × 172 × 180 cm',stock:1},
- {n:'Eco-Sauna Mini Vidro',slug:'eco-sauna-mini-vidro',img:'eco-sauna-mini-vidro.jpg',s:'Compact glass steam sauna for up to 3 people',z:'172 × 100 × 180 cm',stock:1},
-];
-const I=[
- {n:'Ladata Pro-Icetub',slug:'ladata-pro-icetub',img:'ladata-pro-icetub-w2.jpg',s:'Stainless steel ice tub for up to 2 people',z:'Tank 204 × 84 cm, 68 cm deep',biz:1},
-];
-const card=x=>`<article class="card">
-  <a class="im" href="/product#${x.slug}"><img src="/img/${x.img}" alt="${x.n}" loading="lazy"><span class="badges"><span class="badge">New</span>${x.stock?'<span class="badge stock">In stock</span>':''}${x.biz?'<span class="badge biz">For business</span>':''}</span></a>
-  <div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><span class="sz">${x.z}</span><span class="rq">Price on request</span>
-  ${LadataLead.buttons(x.slug,x.n)}<a class="more" href="/product#${x.slug}">See details</a></div>
-</article>`;
-document.getElementById('gS').innerHTML=S.map(card).join('');
-document.getElementById('gI').innerHTML=I.map(card).join('');
+// hero slider
+(()=>{const s=[...document.querySelectorAll('.sl')],n=document.getElementById('hn');let i=0,t;
+ const go=k=>{s[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');s[i].querySelector('img').loading='eager';n.textContent=String(i+1).padStart(2,'0')+' / '+String(s.length).padStart(2,'0');run()};
+ const run=()=>{clearTimeout(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setTimeout(()=>go(i+1),6500)};
+ document.getElementById('hp').onclick=()=>go(i-1);document.getElementById('hx').onclick=()=>go(i+1);run();
+ s.slice(1).forEach(x=>{const im=new Image();im.src=x.querySelector('img').src});
+})();
+// collection rail: ambient photos, no prices
+(()=>{const r=document.getElementById('rail'),L=[...HP.S,...HP.I];
+ r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${x.a}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>r.scrollBy({left:+b.dataset.r*r.querySelector('.pc').offsetWidth*1.04,behavior:'smooth'}));
+})();
 </script>
 </body>
 </html>

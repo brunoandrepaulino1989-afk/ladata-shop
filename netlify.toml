@@ -20,6 +20,16 @@
   status = 200
 
 [[redirects]]
+  from = "/saunas"
+  to = "/saunas.html"
+  status = 200
+
+[[redirects]]
+  from = "/icetubs"
+  to = "/icetubs.html"
+  status = 200
+
+[[redirects]]
   from = "/recovery"
   to = "/recovery.html"
   status = 200
