@@ -47,7 +47,7 @@ function open(type,slug,name){
   el.innerHTML=`<div class="bg"></div><div class="pn">${X}
   <span class="ey">${esc(name)}</span>
   <h3 id="ldT">${sheet?'Download the technical sheet':'Request the price'}</h3>
-  <p class="in">${sheet?'Tell us who you are and the technical sheet downloads straight away.':'Tell us who you are and our team will send you the price and delivery details, usually within one working day.'}</p>
+  <p class="in">${sheet?'Tell us who you are and the technical sheet downloads straight away.':'Tell us who you are and we will email you the price straight away.'}</p>
   <form novalidate>
     <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
     <label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+351 …"></label>
@@ -72,7 +72,7 @@ function open(type,slug,name){
     const pn=el.querySelector('.pn');
     pn.innerHTML=`${X}<div class="ok"><div class="tick"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
       <h3 id="ldT">${sheet?'Your technical sheet is ready':'Thank you, we have your request'}</h3>
-      <p class="in" style="margin:0">${sheet?'The download should start now. If it does not, use the button below.':'We will send the price for the '+esc(name)+' to '+esc(d.email)+', usually within one working day.'}</p>
+      <p class="in" style="margin:0">${sheet?'The download should start now. If it does not, use the button below.':(r.priceSent?'We have sent the price of the '+esc(name)+' to '+esc(d.email)+'. If you cannot find it, check your spam folder.':'We will send the price for the '+esc(name)+' to '+esc(d.email)+', usually within one working day.')}</p>
       ${sheet&&r.sheet?`<a class="dl" href="${esc(r.sheet)}" download>Download PDF</a>`:''}</div>`;
     pn.querySelector('.x').onclick=close;
     if(sheet&&r.sheet){const a=document.createElement('a');a.href=r.sheet;a.download='';document.body.appendChild(a);a.click();a.remove()}
