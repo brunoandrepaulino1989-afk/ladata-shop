@@ -115,7 +115,7 @@
 
 <main>
   <section class="hero" aria-label="Ladata">
-    <div class="sl on lt"><img src="/img/hp-loylyttaa-hd.jpg" alt="The Löylyttää faceted wooden sauna on a jetty by a misty lake" width="3200" height="2000" style="object-position:62% center"><div class="cap"><div class="wrap"><span class="eyebrow">New · Löylyttää Sauna</span><h1>Heat, by the <em>lake</em></h1><a class="btn" href="/saunas">Discover the saunas</a></div></div></div>
+    <div class="sl on lt"><img src="/img/hp-tampere-hd.jpg" alt="The Tampere faceted wooden sauna on a jetty by a misty lake" width="3200" height="2000" style="object-position:62% center"><div class="cap"><div class="wrap"><span class="eyebrow">New · Tampere Sauna</span><h1>Heat, by the <em>lake</em></h1><a class="btn" href="/saunas">Discover the saunas</a></div></div></div>
   </section>
 
   <section class="st"><div class="wrap rv">
@@ -167,7 +167,7 @@
 <script src="/hp.js"></script>
 <script>
 // collection rail: ambient photos, no prices
-(()=>{const r=document.getElementById('rail'),L=['komorebi-sauna','argent-sauna','aegis-sauna','diamanto-sauna','loylyttaa-sauna'].map(k=>HP.S.find(x=>x.slug===k));
+(()=>{const r=document.getElementById('rail'),L=['komorebi-sauna','argent-sauna','aegis-sauna','diamanto-sauna','tampere-sauna'].map(k=>HP.S.find(x=>x.slug===k));
  r.innerHTML=L.map(x=>`<article class="pc"><a class="im" href="/product#${x.slug}"><img src="/img/${x.w}" alt="${x.n}" loading="lazy">${x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':''}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span><button type="button" class="gp" data-lead="price" data-slug="${x.slug}" data-name="${x.n}">Price request</button></div></article>`).join('');
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>r.scrollBy({left:+b.dataset.r*r.querySelector('.pc').offsetWidth*1.04,behavior:'smooth'}));
 })();

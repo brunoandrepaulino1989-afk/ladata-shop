@@ -7,7 +7,7 @@ const PRODUCTS = {
   "argent-sauna": "Argent Sauna",
   "aegis-sauna": "Aegis Sauna",
   "diamanto-sauna": "Diamanto Sauna",
-  "loylyttaa-sauna": "Löylyttää Sauna",
+  "tampere-sauna": "Tampere Sauna",
   "eco-sauna-vidro": "Eco-Sauna Vidro",
   "eco-sauna-mini-vidro": "Eco-Sauna Mini Vidro",
   "ladata-pro-icetub": "Ladata Pro-Icetub",
