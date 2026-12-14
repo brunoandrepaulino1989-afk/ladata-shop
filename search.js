@@ -25,7 +25,7 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"SmartGoggles","c":"Sleep","s":"Eye mask with heat and vibration · 2nd gen","p":210,"out":false,"slug":"smartgoggles","img":null,"cover":false},
 {"n":"Komorebi Sauna","c":"Saunas","s":"Slatted wooden sauna for up to 5 people","p":null,"out":false,"slug":"komorebi-sauna","img":"komorebi-sauna-w.jpg","cover":true},
 {"n":"Argent Sauna","c":"Saunas","s":"Mirrored aluminium sauna for up to 5 people","p":null,"out":false,"slug":"argent-sauna","img":"argent-sauna-w.jpg","cover":true},
-{"n":"Aegis Sauna","c":"Saunas","s":"Polished steel sauna for up to 10 people","p":null,"out":false,"slug":"aegis-sauna","img":"aegis-sauna-w.jpg","cover":true},
+{"n":"Aegis Sauna","c":"Saunas","s":"Mirrored aluminium sauna for up to 10 people","p":null,"out":false,"slug":"aegis-sauna","img":"aegis-sauna-w.jpg","cover":true},
 {"n":"Diamanto Sauna","c":"Saunas","s":"Faceted mirrored sauna for up to 10 people","p":null,"out":false,"slug":"diamanto-sauna","img":"diamanto-sauna-w.jpg","cover":true},
 {"n":"Löylyttää Sauna","c":"Saunas","s":"Faceted wooden sauna for up to 10 people","p":null,"out":false,"slug":"loylyttaa-sauna","img":"loylyttaa-sauna-wf.jpg","cover":true},
 {"n":"Eco-Sauna Vidro","c":"Saunas","s":"Glass steam sauna for up to 6 people","p":null,"out":false,"slug":"eco-sauna-vidro","img":"eco-sauna-vidro-r.jpg","cover":true},
