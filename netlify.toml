@@ -34,6 +34,16 @@
   to = "/recovery.html"
   status = 200
 
+# Price lists: reachable only by direct link, not linked anywhere, not indexed
+[[redirects]]
+  from = "/pricelist-retail"
+  to = "/pricelist-retail.html"
+  status = 200
+[[redirects]]
+  from = "/pricelist-trade"
+  to = "/pricelist-trade.html"
+  status = 200
+
 [[redirects]]
   from = "/shipping"
   to = "/shipping.html"
@@ -77,3 +87,8 @@
   for = "/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/pricelist-*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
