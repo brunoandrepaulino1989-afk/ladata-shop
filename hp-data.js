@@ -3,7 +3,7 @@
 window.HP={
  S:[
   {n:'Komorebi Sauna',slug:'komorebi-sauna',a:'komorebi-sauna-4.jpg',w:'komorebi-sauna-w.jpg',s:'Slatted wooden sauna for up to 5 people',z:'224 × 175 × 200 cm',m:'Thermo-treated wood slats, bronze glass door'},
-  {n:'Argent Sauna',slug:'argent-sauna',a:'argent-sauna-5.jpg',w:'argent-sauna-w.jpg',s:'Mirrored aluminium sauna for up to 5 people',z:'220 × 180 × 220 cm',m:'Mirror-polished anodised aluminium (Alanod MIRO), one-way mirrored glass door'},
+  {n:'Argent Sauna',slug:'argent-sauna',a:'argent-sauna-5.jpg',w:'argent-sauna-w.jpg',s:'Mirrored aluminium sauna for up to 5 people',z:'220 × 180 × 220 cm',m:'Mirror-polished anodised aluminium (Alanod MIRO)'},
   {n:'Aegis Sauna',slug:'aegis-sauna',a:'aegis-sauna-r.jpg',w:'aegis-sauna-w.jpg',s:'Mirrored aluminium sauna for up to 10 people',z:'300 × 220 × 230 cm',m:'Mirror-polished anodised aluminium (Alanod MIRO)'},
   {n:'Diamanto Sauna',slug:'diamanto-sauna',a:'diamanto-sauna-4.jpg',w:'diamanto-sauna-w.jpg',s:'Faceted mirrored sauna for up to 10 people',z:'320 × 260 × 250 cm',m:'Mirror-polished anodised aluminium facets (Alanod MIRO), bronze glass front'},
   {n:'Tampere Sauna',slug:'tampere-sauna',a:'tampere-sauna-2.jpg',w:'tampere-sauna-w2.jpg',s:'Faceted wooden sauna for up to 10 people',z:'320 × 260 × 250 cm',m:'Thermo-treated wood facets, glass front'},
