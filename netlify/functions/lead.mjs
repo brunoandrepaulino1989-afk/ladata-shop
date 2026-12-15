@@ -15,7 +15,7 @@ const PRODUCTS = {
 };
 // Retail prices, VAT included (same as the retail price list). Change them here and in the price list generator.
 const PRICES = {
-  "komorebi-sauna": 19600,
+  "komorebi-sauna": 22750,
   "argent-sauna": 21400,
   "aegis-sauna": 34800,
   "diamanto-sauna": 47600,
