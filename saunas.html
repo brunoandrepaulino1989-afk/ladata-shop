@@ -86,7 +86,7 @@
 <script>
 const specs=x=>`<dl><dt>Size</dt><dd>${x.z}</dd><dt>Finish</dt><dd>${x.m}</dd></dl>`;
 const tag=x=>x.stock?'<span class="tag red">In stock</span>':x.biz?'<span class="tag blk">For business</span>':'';
-document.getElementById('g').innerHTML=HP.S.map(x=>`<article class="cd rv"><a class="im" href="/product#${x.slug}"><img class="a" src="/img/${x.a}" alt="${x.n}" loading="lazy"><img class="w" src="/img/${x.w}" alt="" loading="lazy">${tag(x)}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a><span class="sub">${x.s}</span>${specs(x)}<span class="rq">Price on request</span>${LadataLead.buttons(x.slug,x.n)}<a class="link more" href="/product#${x.slug}">See details</a></div></article>`).join('');
+document.getElementById('g').innerHTML=HP.S.map(x=>`<article class="cd rv"><a class="im" href="/product#${x.slug}"><img class="a" src="/img/${x.a}" alt="${x.n}" loading="lazy"><img class="w" src="/img/${x.w}" alt="" loading="lazy">${tag(x)}</a><div class="in"><a class="nm" href="/product#${x.slug}">${x.n}</a>${specs(x)}<span class="rq">Price on request</span>${LadataLead.buttons(x.slug,x.n)}<a class="link more" href="/product#${x.slug}">See details</a></div></article>`).join('');
 </script>
 <script src="/hp.js"></script>
 </body>
