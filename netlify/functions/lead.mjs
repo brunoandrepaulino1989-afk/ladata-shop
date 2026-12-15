@@ -19,7 +19,7 @@ const PRICES = {
   "argent-sauna": 21400,
   "aegis-sauna": 34800,
   "diamanto-sauna": 47600,
-  "tampere-sauna": 42630,
+  "tampere-sauna": 39400,
   "eco-sauna-vidro": 12300,
   "eco-sauna-mini-vidro": 8600,
   "ladata-pro-icetub": 19800,
