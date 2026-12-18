@@ -28,6 +28,7 @@ const P=[{"n":"Theragun PRO Plus","c":"Massage","s":"Heat, LED and vibration mas
 {"n":"Aegis Sauna","c":"Saunas","s":"Mirrored aluminium sauna for up to 10 people","p":null,"out":false,"slug":"aegis-sauna","img":"aegis-sauna-w.jpg","cover":true},
 {"n":"Diamanto Sauna","c":"Saunas","s":"Faceted mirrored sauna for up to 10 people","p":null,"out":false,"slug":"diamanto-sauna","img":"diamanto-sauna-w.jpg","cover":true},
 {"n":"Tampere Sauna","c":"Saunas","s":"Faceted wooden sauna for up to 10 people","p":null,"out":false,"slug":"tampere-sauna","img":"tampere-sauna-w2.jpg","cover":true},
+{"n":"Bourgogne Sauna","c":"Saunas","s":"Burgundy tiled sauna for up to 6 people","p":null,"out":false,"slug":"bourgogne-sauna","img":"bourgogne-sauna-w.jpg","cover":true},
 {"n":"Eco-Sauna Vidro","c":"Saunas","s":"Glass steam sauna for up to 6 people","p":null,"out":false,"slug":"eco-sauna-vidro","img":"eco-sauna-vidro-r.jpg","cover":true},
 {"n":"Eco-Sauna Mini Vidro","c":"Saunas","s":"Compact glass steam sauna for up to 3 people","p":null,"out":false,"slug":"eco-sauna-mini-vidro","img":"eco-sauna-mini-vidro-r.jpg","cover":true},
 {"n":"Ladata Pro-Icetub","c":"Icetubs","s":"Stainless steel ice tub for business, for up to 2 people","p":null,"out":false,"slug":"ladata-pro-icetub","img":"ladata-pro-icetub-w2.jpg","cover":true},
